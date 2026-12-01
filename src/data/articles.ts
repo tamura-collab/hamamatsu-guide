@@ -514,9 +514,9 @@ export const articles: Article[] = [
     section: 'travel',
     category: 'car-rental',
     publishedAt: '2026-10-14',
-    updatedAt: '2026-10-14',
+    updatedAt: '2026-12-01',
     readingMinutes: 6,
-    isPr: false,
+    isPr: true,
     tags: ['レンタカー', '観光・出張', '比較', '浜松駅'],
     sources: [
       { label: 'エアトリレンタカー ご利用ガイド', url: 'https://rentacar.airtrip.jp/guide/flow' },

@@ -118,5 +118,45 @@
       "program": "A8.net",
       "impressionUrl": "https://www13.a8.net/0.gif?a8mat=4BGER9+F2ZD96+4JVQ+674EQ"
     }
+  },
+  "car-rental-370bff33": {
+    "affiliate": {
+      "url": "https://px.a8.net/svt/ejp?a8mat=4BIH36+1O4TNE+AD2+2TAWKY",
+      "label": "エアトリで最安値を検索する",
+      "program": "A8.net",
+      "impressionUrl": "https://www18.a8.net/0.gif?a8mat=4BIH36+1O4TNE+AD2+2TAWKY"
+    }
+  },
+  "car-rental-bb53eca2": {
+    "affiliate": {
+      "url": "https://px.a8.net/svt/ejp?a8mat=4BIH36+1RPFA2+5PE6+5YJRM",
+      "label": "Uqeyのステーションを確認する",
+      "program": "A8.net",
+      "impressionUrl": "https://www17.a8.net/0.gif?a8mat=4BIH36+1RPFA2+5PE6+5YJRM"
+    }
+  },
+  "car-rental-08028a1e": {
+    "affiliate": {
+      "url": "https://px.a8.net/svt/ejp?a8mat=4BIH36+6A8RFE+35UM+626XU",
+      "label": "レンナビで割引プランを探す",
+      "program": "A8.net",
+      "impressionUrl": "https://www10.a8.net/0.gif?a8mat=4BIH36+6A8RFE+35UM+626XU"
+    }
+  },
+  "car-rental-99e86496": {
+    "affiliate": {
+      "url": "https://px.a8.net/svt/ejp?a8mat=4BIH36+6SP76I+1EQO+TSBEA",
+      "label": "たびらいで補償込みの料金を見る",
+      "program": "A8.net",
+      "impressionUrl": "https://www19.a8.net/0.gif?a8mat=4BIH36+6SP76I+1EQO+TSBEA"
+    }
+  },
+  "car-rental-439b443c": {
+    "affiliate": {
+      "url": "https://px.a8.net/svt/ejp?a8mat=4BIH36+79DC4A+5RZ8+BWVTE",
+      "label": "イオンコンパスでレンタカーを探す",
+      "program": "A8.net",
+      "impressionUrl": "https://www16.a8.net/0.gif?a8mat=4BIH36+79DC4A+5RZ8+BWVTE"
+    }
   }
 }

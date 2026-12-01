@@ -35,7 +35,12 @@
     "priceNote": "料金は各レンタカー会社のプラン・時期により異なります。",
     "chain": false,
     "serviceType": "online",
-    "affiliate": null,
+    "affiliate": {
+      "url": "https://px.a8.net/svt/ejp?a8mat=4BIH36+1O4TNE+AD2+2TAWKY",
+      "label": "エアトリで最安値を検索する",
+      "program": "A8.net",
+      "impressionUrl": "https://www18.a8.net/0.gif?a8mat=4BIH36+1O4TNE+AD2+2TAWKY"
+    },
     "relatedArticles": [],
     "source": "manual",
     "updatedAt": "2026-10-14"
@@ -76,7 +81,12 @@
     "priceNote": "料金は各レンタカー会社のプラン・時期により異なります。",
     "chain": false,
     "serviceType": "online",
-    "affiliate": null,
+    "affiliate": {
+      "url": "https://px.a8.net/svt/ejp?a8mat=4BIH36+6A8RFE+35UM+626XU",
+      "label": "レンナビで割引プランを探す",
+      "program": "A8.net",
+      "impressionUrl": "https://www10.a8.net/0.gif?a8mat=4BIH36+6A8RFE+35UM+626XU"
+    },
     "relatedArticles": [],
     "source": "manual",
     "updatedAt": "2026-10-14"
@@ -117,7 +127,12 @@
     "priceNote": "料金はステーション・車種・時期により異なります。アプリでご確認ください。",
     "chain": false,
     "serviceType": "online",
-    "affiliate": null,
+    "affiliate": {
+      "url": "https://px.a8.net/svt/ejp?a8mat=4BIH36+1RPFA2+5PE6+5YJRM",
+      "label": "Uqeyのステーションを確認する",
+      "program": "A8.net",
+      "impressionUrl": "https://www17.a8.net/0.gif?a8mat=4BIH36+1RPFA2+5PE6+5YJRM"
+    },
     "relatedArticles": [],
     "source": "manual",
     "updatedAt": "2026-10-14"
@@ -158,7 +173,12 @@
     "priceNote": "料金は各レンタカー会社のプラン・時期により異なります。",
     "chain": false,
     "serviceType": "online",
-    "affiliate": null,
+    "affiliate": {
+      "url": "https://px.a8.net/svt/ejp?a8mat=4BIH36+6SP76I+1EQO+TSBEA",
+      "label": "たびらいで補償込みの料金を見る",
+      "program": "A8.net",
+      "impressionUrl": "https://www19.a8.net/0.gif?a8mat=4BIH36+6SP76I+1EQO+TSBEA"
+    },
     "relatedArticles": [],
     "source": "manual",
     "updatedAt": "2026-10-14"
@@ -199,7 +219,12 @@
     "priceNote": "料金は各レンタカー会社のプラン・時期により異なります。予約・利用にはiAEON会員登録が必要です。",
     "chain": false,
     "serviceType": "online",
-    "affiliate": null,
+    "affiliate": {
+      "url": "https://px.a8.net/svt/ejp?a8mat=4BIH36+79DC4A+5RZ8+BWVTE",
+      "label": "イオンコンパスでレンタカーを探す",
+      "program": "A8.net",
+      "impressionUrl": "https://www16.a8.net/0.gif?a8mat=4BIH36+79DC4A+5RZ8+BWVTE"
+    },
     "relatedArticles": [],
     "source": "manual",
     "updatedAt": "2026-10-14"
