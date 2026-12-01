@@ -66,5 +66,6 @@
 
 - [浜松の観光スポットおすすめランキングTOP5｜浜松城・楽器博物館・エアーパークほか](/articles/hamamatsu-sightseeing-top5)
 - [なぜ浜松は「出世の街」？徳川家康ゆかりのパワースポット](/articles/hamamatsu-ieyasu-shusse)
+- [「やらまいか」の意味とは？浜松の挑戦する心](/articles/hamamatsu-yaramaika)
 - [遠州綿紬と浜松注染｜日常を彩る浜松の伝統工芸と職人カルチャー](/articles/hamamatsu-textile-craft-culture)
 - [新幹線から直行！車なし・公共交通機関で楽しむ浜松日帰り観光モデルコース](/articles/hamamatsu-no-car-trip)

@@ -36,6 +36,27 @@ export interface Article {
 // 料金・アクセス等は data/raw/**/curated-*.json の実データと内容を合わせる。
 export const articles: Article[] = [
   {
+    slug: 'hamamatsu-yaramaika',
+    title: '【浜松の言葉】「やらまいか」の意味とは？遠州弁に込められた挑戦の心と、世界的企業を生んだ「やらまいか精神」',
+    excerpt: '浜松でよく耳にする「やらまいか」は、遠州弁で「やろうじゃないか」という意味。言葉の成り立ちや使い方、浜松の人の気質を表す「やらまいか精神」、そしてヤマハ・スズキ・ホンダの創業者やテレビの父・高柳健次郎など、その精神を体現した人々の物語を紹介します。',
+    section: 'living',
+    category: 'moving',
+    publishedAt: '2026-12-01',
+    updatedAt: '2026-12-01',
+    readingMinutes: 6,
+    isPr: false,
+    tags: ['やらまいか', '遠州弁', '方言', '浜松の文化', 'ものづくり', '浜松暮らし'],
+    sources: [
+      { label: '浜松市 市長コラム（やらまいか精神）', url: 'https://www.city.hamamatsu.shizuoka.jp/koho2/room/break/e2708.html' },
+      { label: 'Wikipedia Shizuoka dialect（勧誘の「まいか」・推量の「だら」「ら」）', url: 'https://en.wikipedia.org/wiki/Shizuoka_dialect' },
+      { label: 'ヤマハ 沿革', url: 'https://www.yamaha.com/ja/about/history/' },
+      { label: 'スズキ 創業の歴史', url: 'https://www.suzuki.co.jp/release/d/2020/0315/' },
+      { label: 'Honda 75年史 創業者・本田宗一郎', url: 'https://global.honda/jp/guide/history-digest/75years-history/chapter1/section1/' },
+      { label: '静岡大学 高柳健次郎の「イ」の字の受像', url: 'https://www.shizuoka.ac.jp/outline/koho/publication/success/2023/document/2023_s_2.pdf' },
+      { label: '東京科学大学 高柳健次郎', url: 'https://www.titech.ac.jp/about/stories/kenjiro_takayanagi.html' },
+    ],
+  },
+  {
     slug: 'hamamatsu-music-city',
     title: '【音楽のまち浜松】なぜ浜松は「楽器の街」？ヤマハ・カワイ誕生の物語と音楽を楽しむスポット・イベント',
     excerpt: 'ヤマハ・カワイ・ローランドが本社を構える浜松は、アジアで初めてユネスコの音楽都市に選ばれた「音楽のまち」。1台のオルガン修理から始まった楽器づくりの物語、楽器博物館、浜松国際ピアノコンクールやハママツ・ジャズ・ウィークなど、音楽を楽しめるスポットとイベントを紹介します。',
