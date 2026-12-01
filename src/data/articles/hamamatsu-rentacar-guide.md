@@ -6,7 +6,7 @@
 
 | サービス | タイプ | 向いている人 | 公式サイト |
 | :--- | :--- | :--- | :--- |
-| エアトリレンタカー | 予約・比較サイト | 複数社の料金をまとめて比べたい | <a href="https://px.a8.net/svt/ejp?a8mat=4BIH36+1O4TNE+AD2+2TAWKY" rel="sponsored nofollow noopener noreferrer" target="_blank" data-track="affiliate" data-place-id="car-rental-370bff33" data-category="car-rental" data-section="travel" data-placement="article-table">公式サイト</a> |
+| エアトリレンタカー | 予約・比較サイト | 複数社の料金をまとめて比べたい | <a href="https://px.a8.net/svt/ejp?a8mat=4BIH36+1O4TNE+AD2+2TAOV6" rel="sponsored nofollow noopener noreferrer" target="_blank" data-track="affiliate" data-place-id="car-rental-370bff33" data-category="car-rental" data-section="travel" data-placement="article-table">公式サイト</a> |
 | レンナビ | 予約・比較サイト | 割引プランやキャンペーンを探したい | <a href="https://px.a8.net/svt/ejp?a8mat=4BIH36+6A8RFE+35UM+626XU" rel="sponsored nofollow noopener noreferrer" target="_blank" data-track="affiliate" data-place-id="car-rental-08028a1e" data-category="car-rental" data-section="travel" data-placement="article-table">公式サイト</a> |
 | Uqey（ユーキー） | スマホで借りるレンタカー | 窓口に寄らずに借りたい | <a href="https://px.a8.net/svt/ejp?a8mat=4BIH36+1RPFA2+5PE6+5YJRM" rel="sponsored nofollow noopener noreferrer" target="_blank" data-track="affiliate" data-place-id="car-rental-bb53eca2" data-category="car-rental" data-section="travel" data-placement="article-table">公式サイト</a> |
 | たびらいレンタカー | 予約・比較サイト | 補償込みの分かりやすい料金で選びたい | <a href="https://px.a8.net/svt/ejp?a8mat=4BIH36+6SP76I+1EQO+TSBEA" rel="sponsored nofollow noopener noreferrer" target="_blank" data-track="affiliate" data-place-id="car-rental-99e86496" data-category="car-rental" data-section="travel" data-placement="article-table">公式サイト</a> |
@@ -18,9 +18,9 @@
 旅行予約サイト「エアトリ」のレンタカー予約サービスです。出発する店舗と日時を指定すると、複数のレンタカー会社の料金を並べて比較できます。浜松駅の周辺には大手レンタカー会社の店舗が複数あるので、同じ日時で料金を比べてから決めたい人に向いています。
 
 <p class="article-cta">
-  <a href="https://px.a8.net/svt/ejp?a8mat=4BIH36+1O4TNE+AD2+2TAWKY" rel="sponsored nofollow noopener noreferrer" target="_blank" data-track="affiliate" data-place-id="car-rental-370bff33" data-category="car-rental" data-section="travel" data-placement="article">エアトリで最安値を検索する<span class="whitespace-nowrap">（公式サイト）</span></a>
+  <a href="https://px.a8.net/svt/ejp?a8mat=4BIH36+1O4TNE+AD2+2TAOV6" rel="sponsored nofollow noopener noreferrer" target="_blank" data-track="affiliate" data-place-id="car-rental-370bff33" data-category="car-rental" data-section="travel" data-placement="article">エアトリで最安値を検索する<span class="whitespace-nowrap">（公式サイト）</span></a>
   <span class="article-cta-note">PR・浜松駅を出発地に指定して料金を比較できます</span>
-  <img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BIH36+1O4TNE+AD2+2TAWKY" alt="" class="a8-beacon">
+  <img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BIH36+1O4TNE+AD2+2TAOV6" alt="" class="a8-beacon">
 </p>
 
 ### 2. レンナビ
