@@ -27,7 +27,10 @@ const related = sortedArticles.filter(
 const hasAffiliate = places.some((p) => p.affiliate);
 ---
 
-<BaseLayout title={`${siteConfig.city.name}の${category.title}を比較`} description={category.summary}>
+<BaseLayout
+  title={category.seo?.title ?? `${siteConfig.city.name}の${category.title}を比較`}
+  description={category.seo?.description ?? category.summary}
+>
   <div class="container-page py-6 sm:py-10">
     <Breadcrumb items={[{ label: s.label, href: s.href }, { label: category.title }]} />
 
@@ -44,7 +47,7 @@ const hasAffiliate = places.some((p) => p.affiliate);
         <h1 class="text-2xl leading-snug font-bold sm:text-3xl">
           {siteConfig.city.name}の{category.title}
         </h1>
-        <p class="mt-1 text-sm text-muted">{category.summary}</p>
+        <p class="mt-1 text-sm text-muted">{category.lead ?? category.summary}</p>
         <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
           <p class="text-xs text-muted">掲載 <strong class="text-ink">{places.length}</strong> 件</p>
           <UpdateInfo />
@@ -56,6 +59,23 @@ const hasAffiliate = places.some((p) => p.affiliate);
       <AdNotice hasAffiliate={hasAffiliate} />
       <SampleDataNotice show={places.some((p) => p.source === 'mock')} />
     </div>
+
+    {
+      category.guide && (
+        <a
+          href={url(category.guide.href)}
+          class="mt-4 flex items-center gap-3 rounded-xl border border-brand-200 bg-brand-50 p-4 hover:border-brand-500"
+        >
+          <Icon name="info" class="size-5 shrink-0 text-brand-700" />
+          <span class="min-w-0 flex-1">
+            <span class="block text-xs font-bold text-brand-700">解説記事</span>
+            <span class="block font-bold text-ink">{category.guide.label}</span>
+            <span class="mt-0.5 block text-xs text-muted">{category.guide.text}</span>
+          </span>
+          <Icon name="chevronRight" class="size-5 shrink-0 text-brand-700" />
+        </a>
+      )
+    }
 
     {
       places.length === 0 ? (
@@ -70,6 +90,23 @@ const hasAffiliate = places.some((p) => p.affiliate);
           <p class="mt-1 text-xs text-muted">比較ポイント：{category.axes.map((a) => a.label).join(' / ')}</p>
           <CompareExplorer category={category} places={places} />
         </section>
+      )
+    }
+
+    {
+      category.guide && (
+        <a
+          href={url(category.guide.href)}
+          class="mt-6 flex items-center gap-3 rounded-xl border border-brand-200 bg-brand-50 p-4 hover:border-brand-500"
+        >
+          <Icon name="info" class="size-5 shrink-0 text-brand-700" />
+          <span class="min-w-0 flex-1">
+            <span class="block text-xs font-bold text-brand-700">解説記事</span>
+            <span class="block font-bold text-ink">{category.guide.label}</span>
+            <span class="mt-0.5 block text-xs text-muted">{category.guide.text}</span>
+          </span>
+          <Icon name="chevronRight" class="size-5 shrink-0 text-brand-700" />
+        </a>
       )
     }
 
