@@ -7,13 +7,13 @@
     "chain": false,
     "address": "静岡県浜松市中央区入野町6244-1 イオン浜松西 3F",
     "tel": null,
-    "hours": "10:00～21:00（公式サイトの掲載）",
+    "hours": "9:00～21:00（オープン時のプレスリリースの掲載）",
     "access": null,
     "officialUrl": "https://repilates.jp/studio/hamamatusc/",
-    "description": "池袋に本店がある女性専用のマシン専門ピラティススタジオ。イオン浜松西の3階に出店予定で、公式サイトでは「近日オープン」として掲載されています。",
+    "description": "池袋に本店がある女性専用のマシン専門ピラティススタジオ。イオン浜松西の3階に、2026年12月4日にオープンします。",
     "specs": {
       "kind": "マシンピラティス",
-      "monthlyFee": null,
+      "monthlyFee": 12900,
       "womenOnly": true,
       "machine": true,
       "personal": null,
@@ -23,9 +23,10 @@
     "features": [
       "女性専用のマシン専門ピラティス",
       "イオン浜松西の3階（買い物ついでに通いやすい）",
-      "2026年オープン予定（公式サイトの掲載）"
+      "2026年12月4日オープン（プレスリリース）",
+      "月3回 12,900円〜・通い放題 28,490円（全店共通の料金として掲載）"
     ],
-    "priceNote": "料金・オープン日は公式サイトでご確認ください。",
+    "priceNote": "月会費は月3回12,900円、月4回14,190円、月8回23,000円、通い放題28,490円（税込・全店共通の料金として各種情報サイトに掲載）。別途、入会金・事務手数料がかかる場合があります（キャンペーンで無料になることも）。浜松西店の最新料金は公式サイトでご確認ください。",
     "localNote": [
       {
         "type": "tip",
@@ -37,18 +38,22 @@
       }
     ],
     "source": "manual",
-    "fetchedAt": "2026-10-15",
+    "fetchedAt": "2026-12-02",
     "_sources": [
       "https://repilates.jp/studio/hamamatusc/",
       "https://repilates.jp/studio/",
-      "https://repilates.jp/"
+      "https://repilates.jp/",
+      "https://prtimes.jp/main/html/rd/p/000000034.000130273.html",
+      "https://www.at-s.com/feed/article/pr_times/2084703.html",
+      "https://www.mackdaddy.jp/repilates-ryokin/",
+      "https://kurashikaru.co.jp/pilates/repilates/"
     ],
     "_unverified": [
-      "オープン日（2026年オープン予定・近日オープンとの掲載のみ）",
-      "料金・体験レッスン",
+      "浜松西店の料金（全店共通とされる料金を各種情報サイトで確認。公式サイトはこの環境から閲覧できず未確認）",
+      "入会金・事務手数料の金額（入会金5,000円・事務手数料5,000円との掲載あり。未掲載）",
+      "営業時間（公式店舗ページは10:00～21:00、プレスリリースは9:00～21:00。プレスリリースを採用）",
       "電話番号",
-      "スタジオ利用時の駐車場の無料時間",
-      "アフィリエイトURL（公式URLを仮で設定）"
+      "スタジオ利用時の駐車場の無料時間"
     ]
   },
   {

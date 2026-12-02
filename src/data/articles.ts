@@ -475,7 +475,7 @@ export const articles: Article[] = [
     section: 'living',
     category: 'yoga-pilates',
     publishedAt: '2026-10-15',
-    updatedAt: '2026-10-15',
+    updatedAt: '2026-12-02',
     readingMinutes: 7,
     isPr: true,
     tags: ['ピラティス', 'ヨガ', '美容・健康', '浜松'],

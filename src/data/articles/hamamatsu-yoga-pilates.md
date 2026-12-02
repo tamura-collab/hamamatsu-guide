@@ -40,13 +40,13 @@
 
 ### 1. Repilates（リピラティス）イオン浜松西店
 
-池袋に本店がある、女性専用のマシン専門ピラティススタジオです。イオン浜松西の3階に出店予定で、公式サイトでは「近日オープン」として掲載されています（2026年オープン予定）。ショッピングセンターの中なので、買い物のついでに通えるのが魅力です。
+池袋に本店がある、女性専用のマシン専門ピラティススタジオです。イオン浜松西の3階に、**2026年12月4日にオープン**します（営業時間は9:00〜21:00とプレスリリースに掲載）。ショッピングセンターの中なので、買い物のついでに通えるのが魅力です。
 
-マシンを使ったレッスンで、姿勢改善やボディメイクを目指せます。オープン日や料金は公式サイトで確認してください。
+マシンを使ったレッスンで、姿勢改善やボディメイクを目指せます。月会費は月3回12,900円、月4回14,190円、通い放題28,490円（税込・全店共通の料金として掲載）で、別途入会金などがかかる場合があります。浜松西店の最新の料金やキャンペーンは公式サイトで確認してください。
 
 <p class="article-cta">
   <a href="https://px.a8.net/svt/ejp?a8mat=4BEH58+A2L0YI+5FZU+5YRHE" rel="sponsored nofollow noopener noreferrer" target="_blank" data-track="affiliate" data-place-id="yoga-pilates-4dd0c6e8" data-category="yoga-pilates" data-section="living" data-placement="article">Repilatesの店舗情報を見る<span class="whitespace-nowrap">（公式サイト）</span></a>
-  <span class="article-cta-note">PR・オープン日・料金は公式サイトの店舗ページでご確認ください</span>
+  <span class="article-cta-note">PR・最新の料金・体験レッスンは公式サイトの店舗ページでご確認ください</span>
   <img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BEH58+A2L0YI+5FZU+5YRHE" alt="" class="a8-beacon">
 </p>
 
