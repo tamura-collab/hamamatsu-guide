@@ -399,13 +399,14 @@ export const articles: Article[] = [
     section: 'living',
     category: 'moving',
     publishedAt: '2026-10-22',
-    updatedAt: '2026-10-22',
+    updatedAt: '2026-12-05',
     readingMinutes: 6,
     isPr: true,
     tags: ['浜松暮らし', '引越し', 'ズバット引越し比較', '節約'],
     sources: [
       { label: 'ズバット引越し比較 ご利用ガイド', url: 'https://www.zba.jp/hikkoshi/guide/' },
       { label: '引越し侍', url: 'https://hikkoshizamurai.jp/' },
+      { label: '国土交通省 引越時期の分散について', url: 'https://www.mlit.go.jp/jidosha/jidosha_fr4_000022.html' },
     ],
   },
   {
@@ -753,13 +754,13 @@ export const articles: Article[] = [
   },
   {
     slug: 'hamamatsu-gourmet-map',
-    title: '浜松餃子・うなぎの名店と名物グルメ完全マップ｜浜松駅から行きやすい店',
-    excerpt: '石松餃子・八百徳・さわやか・浜松ホルモンを、予算・アクセス・混雑対策つきで紹介します。',
+    title: '浜松グルメ食べ歩きマップ｜浜松餃子・うなぎ・さわやかの名店を浜松駅から歩いて回る',
+    excerpt: '石松餃子・八百徳・さわやか・浜松ホルモンを、予算・アクセス・混雑対策つきで紹介。浜松駅から歩いて回れる食べ歩きルートと、食べ歩きのコツもまとめました。',
     section: 'travel',
     category: 'gourmet',
     publishedAt: '2026-10-08',
-    updatedAt: '2026-11-02',
-    readingMinutes: 6,
+    updatedAt: '2026-12-05',
+    readingMinutes: 7,
     isPr: true,
     sources: [
       { label: '石松餃子 JR浜松駅店', url: 'https://1402.jp/shop/hamamatsu.html' },
