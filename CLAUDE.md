@@ -15,4 +15,5 @@
 - 著作権のある画像は使わない（Unsplash か、ユーザーが撮影した写真だけを使う）。
 - 広告リンクは `data/enrichment.json` の `affiliate`（比較ページ）、または記事の md 内の HTML（ボタンとビーコン。ビーコンは1広告につき1か所）で設定する。PR を含む記事は `articles.ts` で `isPr: true` にする。
 - 指示書に書かれたファイルパスは推測であることが多い。実際の構成（記事本文は `src/data/articles/<slug>.md`、メタデータは `src/data/articles.ts`）に読み替え、報告で「ご指定と変えた点」として示す。
+- 新しい記事は既存記事とテーマが重複しないか確認し、重なりそうなら報告する。比較ページのタイトル・説明文は `categories.ts` の `seo`／`lead`／`guide` で設定する（詳細は HANDOVER.md の 2-4）。
 - ネイルスクール比較（`tamura-collab/myapp`）と取り違えた依頼に注意する。旧 `myapp/media-site/` は古いコピーなので使わない。

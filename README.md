@@ -2,7 +2,7 @@
 
 人口30〜100万人規模の地方中核都市向けの地域メディアです。「暮らす（生活インフラ比較）」と「訪れる（観光・移動）」の2本柱で構成しています。
 現在の対象都市は **静岡県浜松市**（`citySlug: hamamatsu`）です。親ポータル「みんなの地域ガイド」配下の都市版として展開する想定です。
-掲載中の店舗・施設データは開発用のサンプル（架空の店舗名・料金）です。
+掲載中の店舗・施設データは、公式情報などで確認した実データ（`data/raw/**/curated-*.json`）です。確認元は各データの `_sources`、未確認の項目は `_unverified` に記録しています（どちらもサイトには表示しません）。
 
 - **技術スタック**: Astro 7（静的サイト出力）/ Tailwind CSS v4 / TypeScript
 - **要件**: Node.js 22.12 以上
@@ -180,7 +180,8 @@ npm run data:scrape -- --source=sample-fixture --dry-run   # 同梱のサンプ�
   - 地図: `rel="noopener noreferrer"` / 電話: なし
 - `CtaBlock`: アフィリエイトリンクがある店舗はマイクロコピー付きのCTAボタン（文言は `categories.ts` の `cta`、`{station}` は代表駅に置換）、ない店舗は「公式サイトを見る」
 - 広告表記: カテゴリ・詳細ページの冒頭に「アフィリエイト広告が含まれています（PR）」、広告リンクのあるカードとCTAの直下にも PR 表記
-- `siteConfig.sampleData` が `true` の間は「サンプルデータ」の注意書きを表示します。実データに切り替えたら `false` に
+- `siteConfig.sampleData` が `true` の間は「サンプルデータ」の注意書きを表示します（モックデータの店舗がある場合のみ）。実データに切り替えたら `false` に
+- インプレッション計測用のビーコンは **1ページ1広告につき1回** だけ出力します。`CtaBlock` は `beacon`（既定 `true`）で制御し、施設詳細ページの下部 CTA は `beacon={false}` です。記事の md に書く場合はボタン直下に `img.a8-beacon` を1か所だけ置きます
 
 ### 送客（アウトバウンドクリック）計測
 
@@ -243,6 +244,8 @@ npm run data:scrape -- --source=sample-fixture --dry-run   # 同梱のサンプ�
 - **robots.txt**: `public/robots.txt` をビルド時に仕上げます（`integrations/seo-files.mjs`）。`{{SITE_URL}}` を本番URLに置換し、プレビュー環境では全体を `Disallow: /` に差し替え
 - **OGP / Twitter Card**: `BaseLayout` で全ページに出力。共有画像は都市ごとの `public/og/<citySlug>.jpg`（1200×630、`cities.ts` の `ogImage`）。ページ単位で `image` を渡して差し替え可能
 - **構造化データ**: トップに `WebSite`（サイト内検索つき）、各ページに `BreadcrumbList`、詳細ページに `LocalBusiness` 等
+- **比較ページのタイトル・説明文**: `categories.ts` の各カテゴリに `seo: { title, description }`・`lead`（冒頭リード文）・`guide: { href, label, text }`（比較表の前後に出す解説記事への案内）を任意で設定できます。未設定なら「{市名}の{title}を比較」と `summary` を使います
+- **記事と比較ページ・施設の相互導線**: 記事の `relatedCategories`（`articles.ts`）で、ほかのカテゴリの記事一覧・セクションの新着にも記事を表示できます。施設データの `relatedArticles`（`curated-*.json`）で、施設詳細ページに紹介記事を表示できます（存在しない slug は `data:build` でエラー）
 - **noindex**: プレビュー環境（Vercel Preview / Netlify Deploy Preview・Branch deploy / Cloudflare Pages の本番以外のブランチ）や `NOINDEX=true` のビルドは全ページ `noindex`
 - **画像**: 写真を追加するときは `ResponsiveImage`（`src/components/ui/`）を使う。AVIF / WebP と幅違いの srcset を生成し、既定で遅延読み込み。ファーストビューの画像だけ `priority` を指定
 - **JavaScript**: 完全な静的出力（`output: 'static'`）。クライアント JS はメニュー開閉（約1.3KB）と送客計測（約1KB）をページに直接埋め込み、比較・検索・お問い合わせページのみ追加の小さなスクリプトを持ちます。外部ライブラリ・Web フォントは読み込みません
