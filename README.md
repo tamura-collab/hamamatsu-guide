@@ -240,6 +240,7 @@ npm run data:scrape -- --source=sample-fixture --dry-run   # 同梱のサンプ�
 ## SEO・パフォーマンス（Phase 4）
 
 - **URL**: 末尾スラッシュなし・拡張子なし（`/living/gym`）に統一。`build.format: 'file'` で `living/gym.html` として出力し、どのホスティングでも追加設定なしで配信されます
+- **llms.txt**: `src/pages/llms.txt.ts` が、AI 検索・LLM 向けのサイト概要（比較ページと記事の一覧）をビルド時に生成します。記事やカテゴリを追加すると自動で反映されます
 - **sitemap**: `@astrojs/sitemap` が `sitemap-index.xml` / `sitemap-0.xml` を生成し、別名の `sitemap.xml` も出力（`/search`・404 は除外）
 - **robots.txt**: `public/robots.txt` をビルド時に仕上げます（`integrations/seo-files.mjs`）。`{{SITE_URL}}` を本番URLに置換し、プレビュー環境では全体を `Disallow: /` に差し替え
 - **OGP / Twitter Card**: `BaseLayout` で全ページに出力。共有画像は都市ごとの `public/og/<citySlug>.jpg`（1200×630、`cities.ts` の `ogImage`）。ページ単位で `image` を渡して差し替え可能
