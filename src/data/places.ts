@@ -114,3 +114,24 @@ export function formatSpec(axis: CompareAxis, value: SpecValue | undefined): str
   if (axis.type === 'number' && typeof value === 'number') return `${value}${axis.unit ?? ''}`;
   return String(value);
 }
+
+/**
+ * 記事の本文（HTML）に名前が出てくる施設と、relatedArticles にその記事を挙げている施設を返す。
+ * 記事から詳細ページへの内部リンクに使う（広告ボタンは出さない）。
+ * 名前は「（」より前を使い、末尾の「浜松エリア」などを除く。最初の語（4文字以上、「浜松市」で始まらないもの）でも照合する。
+ */
+export function getPlacesInArticle(slug: string, html: string): { place: Place; section: SectionKey }[] {
+  const text = html.replace(/<[^>]+>/g, '');
+  const keys = (name: string) => {
+    const base = name.split(/[（(]/)[0].trim().replace(/\s*(浜松エリア|浜松駅周辺)$/, '').trim();
+    const first = base.split(/\s+/)[0];
+    return [base, ...(first !== base && first.length >= 4 && !first.startsWith('浜松市') ? [first] : [])].filter((k) => k.length >= 3);
+  };
+  const result: { place: Place; section: SectionKey }[] = [];
+  for (const [section, list] of Object.entries(bySection) as [SectionKey, Place[]][]) {
+    for (const place of list) {
+      if (place.relatedArticles?.includes(slug) || keys(place.name).some((k) => text.includes(k))) result.push({ place, section });
+    }
+  }
+  return result;
+}

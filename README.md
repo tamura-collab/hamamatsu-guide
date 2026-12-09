@@ -240,6 +240,8 @@ npm run data:scrape -- --source=sample-fixture --dry-run   # 同梱のサンプ�
 ## SEO・パフォーマンス（Phase 4）
 
 - **URL**: 末尾スラッシュなし・拡張子なし（`/living/gym`）に統一。`build.format: 'file'` で `living/gym.html` として出力し、どのホスティングでも追加設定なしで配信されます
+- **sitemap の lastmod**: `integrations/lastmod.mjs` が、記事は `updatedAt`、詳細ページは掲載データの `updatedAt`、比較ページ・セクション・トップは配下で最も新しい日を lastmod として付けます
+- **記事 → 詳細ページの内部リンク**: 記事本文に名前が出てくる施設（と `relatedArticles` でその記事を挙げた施設）を、記事末尾に「この記事に登場する施設・サービスの詳細」として自動で一覧表示します（`getPlacesInArticle`）。広告ボタン・ビーコンは出しません
 - **llms.txt**: `src/pages/llms.txt.ts` が、AI 検索・LLM 向けのサイト概要（比較ページと記事の一覧）をビルド時に生成します。記事やカテゴリを追加すると自動で反映されます
 - **sitemap**: `@astrojs/sitemap` が `sitemap-index.xml` / `sitemap-0.xml` を生成し、別名の `sitemap.xml` も出力（`/search`・404 は除外）
 - **robots.txt**: `public/robots.txt` をビルド時に仕上げます（`integrations/seo-files.mjs`）。`{{SITE_URL}}` を本番URLに置換し、プレビュー環境では全体を `Disallow: /` に差し替え

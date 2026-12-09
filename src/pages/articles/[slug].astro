@@ -10,6 +10,7 @@ import { url } from '@/lib/url';
 import { siteConfig } from '@/config/site.config';
 import { articleImage } from '@/lib/article-image';
 import { injectFurusato } from '@/lib/furusato';
+import { getPlaceHref, getPlacesInArticle } from '@/data/places';
 
 // 本文（Markdown）。ファイル名 = slug
 const bodies = import.meta.glob<{ compiledContent: () => string | Promise<string> }>('../../data/articles/*.md', { eager: true });
@@ -25,6 +26,9 @@ const body = bodies[`../../data/articles/${article.slug}.md`];
 if (!body) throw new Error(`記事本文がありません: src/data/articles/${article.slug}.md`);
 // 本文中のサイト内リンク（/living など）を BASE_PATH に合わせる
 const html = (await body.compiledContent()).replace(/href="\/(?!\/)/g, `href="${url('/')}`.replace(/\/$/, '') + '/');
+
+// この記事に登場する施設（比較データの詳細ページへの内部リンク）
+const mentioned = getPlacesInArticle(article.slug, html);
 
 // 記事画像（ファイルがある場合のみ）をリード文の下＝最初の見出し（h2）の直前に入れる
 const image = articleImage(article);
@@ -85,6 +89,34 @@ const jsonLd = {
     }
 
     <div class="article-body mt-8" set:html={bodyHtml} />
+
+    {
+      mentioned.length > 0 && (
+        <section class="mt-10" aria-labelledby="mentioned-title">
+          <h2 id="mentioned-title" class="text-base font-bold">この記事に登場する施設・サービスの詳細</h2>
+          <p class="mt-1 text-xs text-muted">住所・営業時間・料金の目安などを、比較データのページで確認できます。</p>
+          <ul class="mt-3 grid gap-2 sm:grid-cols-2">
+            {mentioned.map(({ place, section: sec }) => {
+              const cat = categories.find((c) => c.slug === place.category);
+              return (
+                <li>
+                  <a
+                    href={url(getPlaceHref(sec, place))}
+                    class="flex items-center justify-between gap-2 rounded-lg border border-line px-3 py-2.5 text-sm hover:border-brand-200 hover:text-brand-700"
+                  >
+                    <span class="min-w-0">
+                      <span class="block truncate font-bold">{place.name}</span>
+                      <span class="block text-xs text-muted">{cat?.title ?? place.genre}・{place.genre}</span>
+                    </span>
+                    <Icon name="chevronRight" class="size-4 shrink-0" />
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )
+    }
 
     <aside class="mt-10 rounded-xl bg-surface p-4 text-xs leading-relaxed text-muted sm:p-5">
       <p>

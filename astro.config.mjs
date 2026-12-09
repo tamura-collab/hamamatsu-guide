@@ -3,6 +3,7 @@ import { defineConfig, envField } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import seoFiles from './integrations/seo-files.mjs';
+import { buildLastmodMap } from './integrations/lastmod.mjs';
 
 // サイトURLは環境変数で切り替える（ドメイン非依存）。
 //   ローカル:         未設定 → http://localhost:4321
@@ -29,6 +30,8 @@ const noindex =
   cfPreview;
 process.env.NOINDEX = String(noindex);
 
+const lastmodMap = buildLastmodMap();
+
 // 検索結果ページ・404 はサイトマップに含めない
 const SITEMAP_EXCLUDE = [/\/search$/, /\/404$/];
 
@@ -42,7 +45,15 @@ export default defineConfig({
   trailingSlash: 'never',
   build: { format: 'file' },
   integrations: [
-    sitemap({ filter: (page) => !SITEMAP_EXCLUDE.some((re) => re.test(page.replace(/\/$/, ''))) }),
+    sitemap({
+      filter: (page) => !SITEMAP_EXCLUDE.some((re) => re.test(page.replace(/\/$/, ''))),
+      // 記事・比較ページ・詳細ページに最終更新日（lastmod）を付け、更新したページを再クロールしてもらいやすくする
+      serialize(item) {
+        const path = new URL(item.url).pathname.replace(new RegExp(`^${base.replace(/\/$/, '')}`), '').replace(/\/$/, '') || '/';
+        const lastmod = lastmodMap.get(path);
+        return lastmod ? { ...item, lastmod } : item;
+      },
+    }),
     seoFiles({ noindex }),
   ],
   env: {
