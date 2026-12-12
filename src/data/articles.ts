@@ -818,15 +818,15 @@ export const articles: Article[] = [
   },
   {
     slug: 'hamamatsu-parking-pcoupon',
-    title: '浜松駅周辺の駐車場料金比較と「Pクーポン」お得活用術',
-    excerpt: '長時間・送迎・買い物・観光の目的別に、市営駐車場やコインパーキングの使い分けを解説します。',
+    title: '浜松駅の駐車場ガイド｜安い・長時間・送迎・買い物別のおすすめとPクーポン活用術',
+    excerpt: '浜松駅周辺の駐車場を、長時間・送迎・買い物・観光の目的別に解説。12時間上限700円の市営駅北駐車場、20分以内なら無料の駅南地下駐車場、北口と南口の使い分け、満車を避けるコツ、浜松まちなかPクーポンの使い方までまとめました。',
     section: 'travel',
     category: 'parking',
     publishedAt: '2026-10-10',
-    updatedAt: '2026-10-11',
+    updatedAt: '2026-12-12',
     imageUrl: '/images/articles/parking.jpg',
     imageAlt: '駐車場のイメージ',
-    readingMinutes: 6,
+    readingMinutes: 7,
     sources: [
       { label: '浜松市 市営駐車場', url: 'https://www.city.hamamatsu.shizuoka.jp/kotsu/traffic/shiei-p/index.html' },
       { label: '浜松市営 駅北駐車場', url: 'https://www.entetsuassist-dms.com/hamamatsu-parking/ekikita/' },
@@ -834,6 +834,7 @@ export const articles: Article[] = [
       { label: '浜まちWEB（Pクーポン）', url: 'https://pcoupon.jp/' },
       { label: '遠鉄百貨店 アクセス・駐車場', url: 'https://www.endepa.com/access/' },
       { label: '浜松城公園 アクセス', url: 'https://www.entetsuassist-dms.com/hamamatsu-jyo/access/' },
+      { label: '浜松市営駐車場 駅南地下駐車場', url: 'https://www.entetsuassist-dms.com/hamamatsu-parking/ekinan/' },
     ],
   },
   {
