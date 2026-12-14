@@ -35,7 +35,7 @@ export const GET: APIRoute = ({ site }) => {
     lines.push(`- [${a.title}](${abs(`/articles/${a.slug}`)}): ${a.excerpt}${a.isPr ? '（PRを含む）' : ''}`);
   }
   lines.push('', '## サイトについて', '');
-  lines.push(`- [運営者情報](${abs('/about')})`, `- [広告について](${abs('/affiliate')})`, `- [免責事項](${abs('/disclaimer')})`, '');
+  lines.push(`- [運営者情報](${abs('/about')})`, `- [編集方針・情報の確認について](${abs('/editorial-policy')})`, `- [広告について](${abs('/affiliate')})`, `- [免責事項](${abs('/disclaimer')})`, '');
 
   return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

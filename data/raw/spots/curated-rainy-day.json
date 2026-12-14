@@ -7,7 +7,7 @@
     "chain": false,
     "address": "静岡県浜松市中央区中央3-9-1",
     "tel": "053-451-1128",
-    "hours": "9:30～17:00（第2・4水曜休館。8月は無休）",
+    "hours": "9:30～17:00（第2・4水曜休館。祝日の場合は翌日。8月は無休。12月29日～1月3日休館）",
     "access": "JR浜松駅から徒歩約10分",
     "officialUrl": "https://www.gakkihaku.jp/",
     "description": "世界の楽器を地域別に常設展示する公立の楽器博物館（常設展示は約1,500点）。「音楽のまち・浜松」を代表する屋内施設です。",
@@ -25,7 +25,7 @@
       "中学生以下・70歳以上は無料",
       "高校生400円"
     ],
-    "priceNote": "一般800円・高校生400円、中学生以下は無料（掲載例）。2025年12月〜2026年7月に休館していたとの情報があるため、来館前に開館状況をご確認ください。",
+    "priceNote": "常設展は一般800円・高校生400円、中学生以下・70歳以上は無料。特別展の開催時は別途観覧券が必要な場合があります。改修工事のため2025年12月から休館し、2026年7月11日に再オープンしました。",
     "localNote": [
       {
         "type": "tip",
@@ -33,20 +33,21 @@
       }
     ],
     "source": "manual",
-    "fetchedAt": "2026-10-10",
+    "fetchedAt": "2026-12-14",
     "_sources": [
       "https://www.at-s.com/spot/article/137583",
       "https://www.hamamatsu-pippi.net/shisetsu/shisetsutokubetsuver/5291.html",
       "https://guide.jr-odekake.net/spot/2380",
       "https://www.gakkihaku.jp/access/",
-      "https://www.city.hamamatsu.shizuoka.jp/maps/c-gakkihaku.html"
+      "https://www.city.hamamatsu.shizuoka.jp/maps/c-gakkihaku.html",
+      "https://www.at-s.com/spot/article/137583"
     ],
     "_unverified": [
-      "2026年7月以降の再開状況（2025年12月1日〜2026年7月10日休館の情報あり）",
       "「連絡通路経由で雨にほとんど濡れずにアクセス」（未確認のため不掲載）",
       "体験ルームの内容",
       "駐車場（「隣接・有料」「なし」で情報源が食い違い）",
-      "公式サイトURL"
+      "公式サイトURL",
+      "最終入館時刻（16:30との掲載あり。未掲載）"
     ]
   },
   {
