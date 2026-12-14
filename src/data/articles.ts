@@ -36,6 +36,29 @@ export interface Article {
 // 料金・アクセス等は data/raw/**/curated-*.json の実データと内容を合わせる。
 export const articles: Article[] = [
   {
+    slug: 'hamamatsu-tenryu-mikkabi',
+    title: '浜松北部の天竜・三ヶ日へ｜天竜浜名湖鉄道で巡る転車台・秋野不矩美術館・みかん狩り',
+    excerpt: '浜松市の北部、山あいの天竜（二俣）と奥浜名湖の三ヶ日を紹介。天竜二俣駅の転車台見学ツアー、藤森照信設計の秋野不矩美術館、本田宗一郎ものづくり伝承館、三ヶ日みかん狩りや浜納豆の大福寺、天浜線で巡る1日のモデルプランまでまとめました。',
+    section: 'travel',
+    category: 'rainy-day',
+    relatedCategories: ['car-rental'],
+    publishedAt: '2026-12-14',
+    updatedAt: '2026-12-14',
+    readingMinutes: 8,
+    isPr: false,
+    tags: ['天竜', '三ヶ日', '天竜浜名湖鉄道', '浜名湖', '浜松観光', 'みかん狩り'],
+    sources: [
+      { label: '静岡県 天竜浜名湖鉄道の概要', url: 'https://www.pref.shizuoka.jp/machizukuri/kotsunetwork/1029731.html' },
+      { label: 'じゃらんnet 天竜二俣駅「転車台＆鉄道歴史館見学ツアー」', url: 'https://www.jalan.net/kankou/spt_guide000000179802/' },
+      { label: '静岡新聞アットエス 天竜浜名湖鉄道 天竜二俣駅', url: 'https://www.at-s.com/spot/article/138056' },
+      { label: '静岡新聞アットエス 浜松市秋野不矩美術館', url: 'https://www.at-s.com/spot/article/138218' },
+      { label: '本田宗一郎ものづくり伝承館（設置条例・開館案内）', url: 'https://honda-densyokan.com/teikan.pdf' },
+      { label: '三ヶ日町観光協会 大福寺', url: 'https://mikkabi-tourism.com/spot/daihukuji_history.html' },
+      { label: '三ヶ日町観光協会（みかん狩りの開園情報）', url: 'https://mikkabi-tourism.com/' },
+      { label: 'じゃらんnet 三ヶ日みかん狩り', url: 'https://www.jalan.net/kankou/spt_22523cb3510078996/' },
+    ],
+  },
+  {
     slug: 'hamamatsu-event-calendar',
     title: '【毎年更新】浜松のイベントカレンダー｜浜松まつり・浜名湖の花火大会・ジャズウィークを月別に紹介',
     excerpt: '浜松で毎年開かれる主なイベントを月別にまとめました。2月の浜松シティマラソン、春のフラワーパーク、5月の浜松まつり、夏の浜名湖の花火大会、10月のハママツ・ジャズ・ウィーク、3年ごとの浜松国際ピアノコンクールまで。おでかけや旅行の計画にどうぞ。',

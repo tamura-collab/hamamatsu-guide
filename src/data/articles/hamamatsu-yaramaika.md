@@ -69,3 +69,4 @@
 - [遠州綿紬と浜松注染｜日常を彩る浜松の伝統工芸と職人カルチャー](/articles/hamamatsu-textile-craft-culture)
 - [なぜ浜松は「出世の街」？徳川家康ゆかりのパワースポット](/articles/hamamatsu-ieyasu-shusse)
 - [浜松移住パーフェクトガイド｜おすすめの理由・注意点・助成金・子育て教育のリアル](/articles/hamamatsu-relocation-guide)
+- [浜松北部の天竜・三ヶ日へ（本田宗一郎ものづくり伝承館など）](/articles/hamamatsu-tenryu-mikkabi)
