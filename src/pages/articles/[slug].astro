@@ -1,4 +1,5 @@
 ---
+import { areaPlace, extractFaq } from '@/lib/structured-data';
 import type { GetStaticPaths } from 'astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumb from '@/components/ui/Breadcrumb.astro';
@@ -43,19 +44,48 @@ if (image) {
   bodyHtml = at >= 0 ? bodyHtml.slice(0, at) + figure + bodyHtml.slice(at) : figure + bodyHtml;
 }
 
+// 構造化データ。日付・見出し・画像はページに表示している内容と同じものを使う
+const absolute = (path: string) => (Astro.site ? new URL(path, Astro.site).href : path);
+const pageUrl = absolute(url(`/articles/${article.slug}`));
+const homeUrl = absolute(url('/'));
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
+  '@id': `${pageUrl}#article`,
+  mainEntityOfPage: pageUrl,
+  url: pageUrl,
   headline: article.title,
   description: article.excerpt,
+  inLanguage: 'ja',
   datePublished: article.publishedAt,
   dateModified: article.updatedAt ?? article.publishedAt,
-  author: { '@type': 'Organization', name: siteConfig.operator.name },
+  image: absolute(url(image?.src ?? siteConfig.city.ogImage)),
+  author: { '@type': 'Organization', name: siteConfig.operator.name, url: absolute(url('/about')) },
+  publisher: { '@type': 'Organization', '@id': `${homeUrl}#organization`, name: siteConfig.siteName, url: homeUrl },
+  // 対象地域（静岡県浜松市）
+  about: areaPlace(),
+  spatialCoverage: areaPlace(),
 };
+// 本文に「よくある質問」（**Q. …** の形式）がある記事だけ FAQPage を出す
+const faq = extractFaq(html);
+const faqJsonLd =
+  faq.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        '@id': `${pageUrl}#faq`,
+        mainEntity: faq.map((f) => ({
+          '@type': 'Question',
+          name: f.question,
+          acceptedAnswer: { '@type': 'Answer', text: f.answer },
+        })),
+      }
+    : null;
 ---
 
 <BaseLayout title={article.title} description={article.excerpt}>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} slot="head" />
+  {faqJsonLd && <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} slot="head" />}
   <article class="container-page max-w-3xl py-6 sm:py-10">
     <Breadcrumb
       items={[

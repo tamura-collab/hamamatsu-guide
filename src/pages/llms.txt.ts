@@ -12,13 +12,32 @@ export const GET: APIRoute = ({ site }) => {
   const origin = (site?.toString() ?? '').replace(/\/$/, '');
   const abs = (path: string) => `${origin}${url(path)}`;
 
+  const { city } = siteConfig;
+  // 広告を含まない記事（更新日の新しい順）。AI 検索が中立的な情報源として参照しやすいものを先に案内する
+  const editorial = [...sortedArticles]
+    .filter((a) => !a.isPr)
+    .sort((a, b) => (b.updatedAt ?? b.publishedAt).localeCompare(a.updatedAt ?? a.publishedAt))
+    .slice(0, 8);
+
   const lines: string[] = [
     `# ${siteConfig.siteName}`,
     '',
     `> ${siteConfig.description}`,
     '',
+    `${city.prefecture}${city.name}（人口${city.population}、中心駅は${city.mainStation}）に特化した地域メディアです。`,
+    `${city.name}で暮らす人と、出張・観光で訪れる人に向けて、生活インフラの比較と、おでかけ・移動の情報を扱っています。`,
+    '',
     '- 料金・営業時間などは公式情報で確認した内容で、各記事・比較ページに確認日と確認元を記載しています。',
     '- 一部のページにはアフィリエイト広告（PR）が含まれます。広告の有無は各ページに表示しています。',
+    '',
+    '## 主なページ',
+    '',
+    ...Object.values(sections).map((s) => `- [${s.label}（${s.labelEn}）](${abs(s.href)}): ${s.lead}`),
+    `- [記事一覧](${abs('/articles')}): ${city.name}の暮らし・観光・移動に関するコラムの一覧`,
+    '',
+    '## 代表的な記事（広告を含まないもの）',
+    '',
+    ...editorial.map((a) => `- [${a.title}](${abs(`/articles/${a.slug}`)}): ${a.excerpt}`),
     '',
   ];
 

@@ -1,5 +1,31 @@
-# ビルド時に integrations/seo-files.mjs が {{SITE_URL}} を astro.config の site（SITE_URL）に置き換える。
-# プレビュー環境（NOINDEX）のビルドでは全体を Disallow に差し替える。
+#! この行のように「#!」で始まる行はビルド時に削除される（作業メモ用）。「#」だけの行は公開版に残る。
+#! ビルド時に integrations/seo-files.mjs が {{SITE_URL}} を astro.config の site（SITE_URL）に置き換える。
+#! プレビュー環境（NOINDEX）のビルドでは、このファイルの内容に関係なく全体を Disallow に差し替える。
+#! 個別の User-agent グループを書くと、そのクローラーは「*」のグループを読まなくなるため、各グループに同じ Disallow を書くこと。
+# みんなの浜松ガイド（静岡県浜松市の地域メディア）
+# 検索エンジンと AI 検索のクローラーは、サイト内検索の結果ページ（/search）を除いて全ページ巡回できます。
+
+# Google 検索（AI Overview・AI モードを含む）
+User-agent: Googlebot
+Allow: /
+Disallow: /search
+
+# Bing 検索（Copilot・ChatGPT Search の参照元を含む）
+User-agent: Bingbot
+Allow: /
+Disallow: /search
+
+# ChatGPT Search の検索用クローラー
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /search
+
+# ChatGPT がユーザーの依頼でページを開くときのアクセス
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /search
+
+# その他のクローラー
 User-agent: *
 Allow: /
 Disallow: /search

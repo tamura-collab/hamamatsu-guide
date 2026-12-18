@@ -1,4 +1,5 @@
 ---
+import { areaPlace } from '@/lib/structured-data';
 import '@/styles/global.css';
 import Header from '@/components/layout/Header.astro';
 import Footer from '@/components/layout/Footer.astro';
@@ -59,6 +60,9 @@ const websiteJsonLd = isHome
           url: homeUrl,
           inLanguage: 'ja',
           description: siteConfig.description,
+          // 対象地域（静岡県浜松市）
+          about: areaPlace(),
+          spatialCoverage: areaPlace(),
           publisher: { '@id': `${homeUrl}#organization` },
           potentialAction: {
             '@type': 'SearchAction',
@@ -72,6 +76,8 @@ const websiteJsonLd = isHome
           name: siteConfig.siteName,
           url: homeUrl,
           logo: absolute(url('/favicon.svg')),
+          description: `${city.prefecture}${city.name}の暮らしとおでかけの情報を、公式情報をもとに比較・紹介する地域メディアの編集部`,
+          areaServed: areaPlace(),
         },
       ],
     }
