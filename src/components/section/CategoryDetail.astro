@@ -7,11 +7,13 @@ import CompareExplorer from '@/components/compare/CompareExplorer.astro';
 import AdNotice from '@/components/outbound/AdNotice.astro';
 import SampleDataNotice from '@/components/ui/SampleDataNotice.astro';
 import UpdateInfo from '@/components/info/UpdateInfo.astro';
-import { sections, type Category } from '@/data/categories';
+import { getCategoryHref, sections, type Category } from '@/data/categories';
 import { sortedArticles } from '@/data/articles';
 import { getPlaces } from '@/data/places';
 import { siteConfig } from '@/config/site.config';
 import { url } from '@/lib/url';
+import { collectionPage } from '@/lib/structured-data';
+import { getPlaceHref } from '@/data/places';
 
 interface Props {
   category: Category;
@@ -25,12 +27,22 @@ const related = sortedArticles.filter(
   (a) => a.category === category.slug || a.relatedCategories?.includes(category.slug),
 );
 const hasAffiliate = places.some((p) => p.affiliate);
+// 構造化データ：比較ページを「掲載施設の一覧」として示す（並びは表示順と同じ）
+const abs = (path: string) => (Astro.site ? new URL(url(path), Astro.site).href : url(path));
+const listJsonLd = collectionPage({
+  url: abs(getCategoryHref(category)),
+  name: `${siteConfig.city.name}の${category.title}`,
+  description: category.seo?.description ?? category.summary,
+  websiteId: `${abs('/')}#website`,
+  items: places.map((p) => ({ url: abs(getPlaceHref(category.section, p)), name: p.name })),
+});
 ---
 
 <BaseLayout
   title={category.seo?.title ?? `${siteConfig.city.name}の${category.title}を比較`}
   description={category.seo?.description ?? category.summary}
 >
+  {places.length > 0 && <script type="application/ld+json" set:html={JSON.stringify(listJsonLd)} slot="head" />}
   <div class="container-page py-6 sm:py-10">
     <Breadcrumb items={[{ label: s.label, href: s.href }, { label: category.title }]} />
 

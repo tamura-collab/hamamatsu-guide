@@ -40,3 +40,34 @@ export function extractFaq(html: string): { question: string; answer: string }[]
     .map((m) => ({ question: stripTags(m[1] ?? ''), answer: stripTags(m[2] ?? '') }))
     .filter((f) => f.question && f.answer);
 }
+
+/** 一覧ページ用の CollectionPage + ItemList（並び順は画面の表示順と同じにする） */
+export function collectionPage(opts: { url: string; name: string; description: string; items: { url: string; name: string }[]; websiteId: string }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': `${opts.url}#collection`,
+    url: opts.url,
+    name: opts.name,
+    description: opts.description,
+    inLanguage: 'ja',
+    isPartOf: { '@id': opts.websiteId },
+    about: areaPlace(),
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: opts.items.length,
+      itemListElement: opts.items.map((item, i) => ({ '@type': 'ListItem', position: i + 1, url: item.url, name: item.name })),
+    },
+  };
+}
+
+/** 施設の住所（「静岡県浜松市…」の表記）を PostalAddress にする */
+export function postalAddress(address: string) {
+  return {
+    '@type': 'PostalAddress',
+    streetAddress: address,
+    addressLocality: siteConfig.city.name,
+    addressRegion: siteConfig.city.prefecture,
+    addressCountry: 'JP',
+  };
+}

@@ -65,6 +65,10 @@ const jsonLd = {
   image: absolute(url(image?.src ?? siteConfig.city.ogImage)),
   author: { '@type': 'Organization', name: siteConfig.operator.name, url: absolute(url('/about')) },
   publisher: { '@type': 'Organization', '@id': `${homeUrl}#organization`, name: siteConfig.siteName, url: homeUrl },
+  isPartOf: { '@id': `${homeUrl}#website` },
+  publishingPrinciples: absolute(url('/editorial-policy')),
+  articleSection: section.label,
+  ...(article.tags && article.tags.length > 0 && { keywords: article.tags.join(',') }),
   // 対象地域（静岡県浜松市）
   about: areaPlace(),
   spatialCoverage: areaPlace(),

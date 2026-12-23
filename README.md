@@ -249,6 +249,7 @@ npm run data:scrape -- --source=sample-fixture --dry-run   # 同梱のサンプ�
 - **robots.txt**: `public/robots.txt` をビルド時に仕上げます（`integrations/seo-files.mjs`）。`{{SITE_URL}}` を本番URLに置換し、プレビュー環境では全体を `Disallow: /` に差し替え
 - **OGP / Twitter Card**: `BaseLayout` で全ページに出力。共有画像は都市ごとの `public/og/<citySlug>.jpg`（1200×630、`cities.ts` の `ogImage`）。ページ単位で `image` を渡して差し替え可能
 - **構造化データ**: トップに `WebSite`（サイト内検索つき）、各ページに `BreadcrumbList`、詳細ページに `LocalBusiness` 等
+- **構造化データ（追加分）**: 比較ページ・記事一覧に `CollectionPage`＋`ItemList`（表示順と同じ）、施設詳細の住所を `PostalAddress` に、記事に `articleSection`（暮らす／訪れる）・`keywords`（タグ）・`isPartOf`・`publishingPrinciples`（`/editorial-policy`）、トップの `Organization` に `publishingPrinciples` を出力します（`src/lib/structured-data.ts`）
 - **比較ページのタイトル・説明文**: `categories.ts` の各カテゴリに `seo: { title, description }`・`lead`（冒頭リード文）・`guide: { href, label, text }`（比較表の前後に出す解説記事への案内）を任意で設定できます。未設定なら「{市名}の{title}を比較」と `summary` を使います
 - **記事と比較ページ・施設の相互導線**: 記事の `relatedCategories`（`articles.ts`）で、ほかのカテゴリの記事一覧・セクションの新着にも記事を表示できます。施設データの `relatedArticles`（`curated-*.json`）で、施設詳細ページに紹介記事を表示できます（存在しない slug は `data:build` でエラー）
 - **noindex**: プレビュー環境（Vercel Preview / Netlify Deploy Preview・Branch deploy / Cloudflare Pages の本番以外のブランチ）や `NOINDEX=true` のビルドは全ページ `noindex`

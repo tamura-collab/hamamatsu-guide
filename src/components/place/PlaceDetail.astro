@@ -11,7 +11,8 @@ import SampleDataNotice from '@/components/ui/SampleDataNotice.astro';
 import PriceNote from '@/components/info/PriceNote.astro';
 import UpdateInfo from '@/components/info/UpdateInfo.astro';
 import { getCategoryHref, sections, type Category } from '@/data/categories';
-import { comparePlace, formatSpec, getPlaces, localNoteMeta, mentionsPlace, sortLocalNotes, type Place } from '@/data/places';
+import { postalAddress } from '@/lib/structured-data';
+import { comparePlace, formatSpec, getPlaceHref, getPlaces, localNoteMeta, mentionsPlace, sortLocalNotes, type Place } from '@/data/places';
 import { articles } from '@/data/articles';
 import { siteConfig } from '@/config/site.config';
 import { url } from '@/lib/url';
@@ -56,12 +57,15 @@ const schemaType: Record<string, string> = {
   parking: 'ParkingFacility',
   gym: 'ExerciseGym',
 };
+const pageUrl = Astro.site ? new URL(url(getPlaceHref(category.section, place)), Astro.site).href : url(getPlaceHref(category.section, place));
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': schemaType[category.slug] ?? 'LocalBusiness',
+  '@id': `${pageUrl}#place`,
   name: place.name,
+  mainEntityOfPage: pageUrl,
   // 複数店舗をまとめた掲載はエリア表記のため、構造化データには住所を入れない
-  ...(!place.chain && place.serviceType === 'store' && { address: place.address }),
+  ...(!place.chain && place.serviceType === 'store' && { address: postalAddress(place.address) }),
   ...(place.tel && { telephone: place.tel }),
   ...(place.officialUrl && { url: place.officialUrl }),
   ...(place.description && { description: place.description }),

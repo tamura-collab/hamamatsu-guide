@@ -3,9 +3,20 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumb from '@/components/ui/Breadcrumb.astro';
 import ArticleCard from '@/components/cards/ArticleCard.astro';
 import { sortedArticles } from '@/data/articles';
+import { collectionPage } from '@/lib/structured-data';
+import { url } from '@/lib/url';
+const abs = (path: string) => (Astro.site ? new URL(url(path), Astro.site).href : url(path));
+const listJsonLd = collectionPage({
+  url: abs('/articles'),
+  name: '記事一覧',
+  description: '新着記事・おすすめ記事の一覧です。',
+  websiteId: `${abs('/')}#website`,
+  items: sortedArticles.map((a) => ({ url: abs(`/articles/${a.slug}`), name: a.title })),
+});
 ---
 
 <BaseLayout title="記事一覧" description="新着記事・おすすめ記事の一覧です。">
+  <script type="application/ld+json" set:html={JSON.stringify(listJsonLd)} slot="head" />
   <div class="container-page py-6 sm:py-10">
     <Breadcrumb items={[{ label: '記事一覧' }]} />
     <h1 class="mt-5 text-2xl font-bold sm:text-3xl">記事一覧</h1>
