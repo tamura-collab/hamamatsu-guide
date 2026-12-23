@@ -115,6 +115,44 @@ export function formatSpec(axis: CompareAxis, value: SpecValue | undefined): str
   return String(value);
 }
 
+/** 記事本文との照合に使う施設名のキー（「（」より前、末尾の地域名を除いたもの。最初の語も4文字以上なら使う） */
+export function placeNameKeys(name: string): string[] {
+  const base = name.split(/[（(]/)[0].trim().replace(/\s*(浜松エリア|浜松駅周辺)$/, '').trim();
+  const first = base.split(/\s+/)[0];
+  return [base, ...(first !== base && first.length >= 4 && !first.startsWith('浜松市') ? [first] : [])].filter((k) => k.length >= 3);
+}
+
+/** 本文（Markdown または HTML）にこの施設の名前が出てくるか */
+export function mentionsPlace(text: string, place: Pick<Place, 'name'>): boolean {
+  return placeNameKeys(place.name).some((k) => text.includes(k));
+}
+
+/**
+ * 同じカテゴリの掲載データと比べた特徴を、文章の配列で返す（施設の詳細ページの「ほかと比べると」用）。
+ * 値がわかるものだけで順位を数え、2件以上比べられる軸だけを使う。推測や評価の言葉は足さない。
+ */
+export function comparePlace(place: Place, peers: Place[], axes: CompareAxis[]): string[] {
+  const lines: string[] = [];
+  for (const axis of axes) {
+    const v = place.specs[axis.key];
+    if ((axis.type === 'price' || axis.type === 'number') && axis.sort) {
+      const n = specNumber(v);
+      if (n === null) continue;
+      const values = peers.map((p) => specNumber(p.specs[axis.key])).filter((x): x is number => x !== null);
+      if (values.length < 2) continue;
+      const better = values.filter((x) => (axis.sort === 'asc' ? x < n : x > n)).length;
+      const label = axis.sortLabel ?? axis.label;
+      lines.push(`${axis.label}：${formatSpec(axis, v)}（値がわかる${values.length}件を「${label}」に並べると${better + 1}番目）`);
+    }
+  }
+  const yes = axes.filter((a) => a.type === 'boolean' && place.specs[a.key] === true);
+  for (const axis of yes) {
+    const count = peers.filter((p) => p.specs[axis.key] === true).length;
+    lines.push(`${axis.label}：あり（掲載中の${peers.length}件のうち${count}件が「あり」）`);
+  }
+  return lines;
+}
+
 /**
  * 記事の本文（HTML）に名前が出てくる施設と、relatedArticles にその記事を挙げている施設を返す。
  * 記事から詳細ページへの内部リンクに使う（広告ボタンは出さない）。
@@ -122,11 +160,7 @@ export function formatSpec(axis: CompareAxis, value: SpecValue | undefined): str
  */
 export function getPlacesInArticle(slug: string, html: string): { place: Place; section: SectionKey }[] {
   const text = html.replace(/<[^>]+>/g, '');
-  const keys = (name: string) => {
-    const base = name.split(/[（(]/)[0].trim().replace(/\s*(浜松エリア|浜松駅周辺)$/, '').trim();
-    const first = base.split(/\s+/)[0];
-    return [base, ...(first !== base && first.length >= 4 && !first.startsWith('浜松市') ? [first] : [])].filter((k) => k.length >= 3);
-  };
+  const keys = placeNameKeys;
   const result: { place: Place; section: SectionKey }[] = [];
   for (const [section, list] of Object.entries(bySection) as [SectionKey, Place[]][]) {
     for (const place of list) {

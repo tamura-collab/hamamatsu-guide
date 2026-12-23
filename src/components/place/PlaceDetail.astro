@@ -11,7 +11,7 @@ import SampleDataNotice from '@/components/ui/SampleDataNotice.astro';
 import PriceNote from '@/components/info/PriceNote.astro';
 import UpdateInfo from '@/components/info/UpdateInfo.astro';
 import { getCategoryHref, sections, type Category } from '@/data/categories';
-import { formatSpec, getPlaces, localNoteMeta, sortLocalNotes, type Place } from '@/data/places';
+import { comparePlace, formatSpec, getPlaces, localNoteMeta, mentionsPlace, sortLocalNotes, type Place } from '@/data/places';
 import { articles } from '@/data/articles';
 import { siteConfig } from '@/config/site.config';
 import { url } from '@/lib/url';
@@ -28,9 +28,14 @@ const notes = sortLocalNotes(place.localNote);
 const others = getPlaces(category.section, category.slug)
   .filter((p) => p.id !== place.id)
   .slice(0, 3);
-const relatedArticles = place.relatedArticles
-  .map((slug) => articles.find((a) => a.slug === slug))
-  .filter((a) => a !== undefined);
+// 紹介している記事：データで指定した記事＋本文に施設名が出てくる記事
+const articleTexts = import.meta.glob<string>('../../data/articles/*.md', { query: '?raw', import: 'default', eager: true });
+const relatedArticles = articles.filter(
+  (a) => place.relatedArticles.includes(a.slug) || mentionsPlace(articleTexts[`../../data/articles/${a.slug}.md`] ?? '', place),
+);
+// 同じカテゴリの掲載データと比べた特徴（データから自動で作る文章）
+const peers = getPlaces(category.section, category.slug);
+const comparison = comparePlace(place, peers, category.axes);
 
 // 複数店舗をまとめた掲載は、住所ではなく名称＋都市名で地図検索する
 const mapQuery = place.chain ? `${place.name.replace(/（.*?）|エリア/g, '')} ${siteConfig.city.name}` : `${place.name} ${place.address}`;
@@ -211,6 +216,22 @@ const rows = [
         {place.priceNote && <p class="mt-2 text-xs leading-relaxed">{place.priceNote}</p>}
         {(category.axes.some((a) => a.type === 'price') || category.notice) && <PriceNote class="mt-1" text={category.notice} />}
         <p class="mt-1 text-[11px] text-muted">「—」は未確認の項目です。</p>
+
+        {
+          comparison.length > 0 && (
+            <>
+              <h2 id="compare-others-title" class="mt-8 text-lg font-bold">ほかの{category.title}と比べると</h2>
+              <ul class="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed">
+                {comparison.map((line) => (
+                  <li>{line}</li>
+                ))}
+              </ul>
+              <p class="mt-2 text-[11px] text-muted">
+                ※{siteConfig.siteName}に掲載している{peers.length}件の中での比較です。料金などは目安で、条件によって変わります。
+              </p>
+            </>
+          )
+        }
       </section>
 
       <!-- 地域文脈（localNote）：地元目線の補足情報 -->

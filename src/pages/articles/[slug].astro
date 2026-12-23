@@ -5,7 +5,8 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumb from '@/components/ui/Breadcrumb.astro';
 import Icon from '@/components/ui/Icon.astro';
 import PrBadge from '@/components/ui/PrBadge.astro';
-import { articles, formatDate, type Article } from '@/data/articles';
+import { articles, formatDate, getRelatedArticles, type Article } from '@/data/articles';
+import ArticleCard from '@/components/cards/ArticleCard.astro';
 import { categories, getCategoryHref, sections } from '@/data/categories';
 import { url } from '@/lib/url';
 import { siteConfig } from '@/config/site.config';
@@ -30,6 +31,8 @@ const html = (await body.compiledContent()).replace(/href="\/(?!\/)/g, `href="${
 
 // この記事に登場する施設（比較データの詳細ページへの内部リンク）
 const mentioned = getPlacesInArticle(article.slug, html);
+// 自動の関連記事（本文でまだリンクしていない記事から選ぶ）
+const relatedAuto = getRelatedArticles(article, html);
 
 // 記事画像（ファイルがある場合のみ）をリード文の下＝最初の見出し（h2）の直前に入れる
 const image = articleImage(article);
@@ -180,6 +183,21 @@ const faqJsonLd =
           <span>{siteConfig.city.shortName}の{category.title}を比較する</span>
           <Icon name="chevronRight" class="size-5 shrink-0" />
         </a>
+      )
+    }
+
+    {
+      relatedAuto.length > 0 && (
+        <section class="mt-12" aria-labelledby="related-auto-title">
+          <h2 id="related-auto-title" class="mb-4 text-lg font-bold">このテーマの記事をもっと読む</h2>
+          <ul class="grid gap-3 sm:grid-cols-2">
+            {relatedAuto.map((a) => (
+              <li>
+                <ArticleCard article={a} layout="horizontal" />
+              </li>
+            ))}
+          </ul>
+        </section>
       )
     }
   </article>

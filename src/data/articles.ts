@@ -903,3 +903,24 @@ export const sortedArticles = [...articles].sort((a, b) =>
 );
 
 export const formatDate = (iso: string) => iso.replaceAll('-', '.');
+
+/**
+ * 関連記事を選ぶ（記事末尾の自動の関連記事用）。
+ * タグの一致を最も重く、同じカテゴリ・関連カテゴリ・同じセクションの順に点数を付け、同点なら新しい記事を優先する。
+ * 本文ですでにリンクしている記事は除き、まだつながっていない記事への導線を増やす。
+ */
+export function getRelatedArticles(article: Article, html: string, limit = 4): Article[] {
+  const cats = new Set([article.category, ...(article.relatedCategories ?? [])]);
+  const tags = new Set(article.tags ?? []);
+  return sortedArticles
+    .filter((a) => a.slug !== article.slug && !html.includes(`/articles/${a.slug}"`))
+    .map((a) => {
+      const sharedTags = (a.tags ?? []).filter((t) => tags.has(t)).length;
+      const catScore = a.category === article.category ? 2 : [a.category, ...(a.relatedCategories ?? [])].some((c) => cats.has(c)) ? 1 : 0;
+      return { a, score: sharedTags * 3 + catScore + (a.section === article.section ? 1 : 0) };
+    })
+    .filter((x) => x.score >= 2)
+    .sort((x, y) => y.score - x.score)
+    .slice(0, limit)
+    .map((x) => x.a);
+}
