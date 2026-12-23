@@ -9,6 +9,7 @@ import { sortedArticles } from '@/data/articles';
 import { url } from '@/lib/url';
 import { siteConfig } from '@/config/site.config';
 import UpdateInfo from '@/components/info/UpdateInfo.astro';
+import { guides } from '@/data/guides';
 
 const featured = sortedArticles.filter((a) => a.featured).slice(0, 2);
 const latest = sortedArticles.filter((a) => !a.featured).slice(0, 4);
@@ -22,6 +23,24 @@ const { trustPoints } = siteConfig;
 
   <CategorySection section="living" />
   <CategorySection section="travel" />
+
+  <section class="pt-12 sm:pt-16" aria-labelledby="guides-title">
+    <div class="container-page">
+      <SectionHeading id="guides-title" title="テーマ別ガイド" en="GUIDES" icon="compass" moreHref="/guides" moreLabel="ガイド一覧へ" />
+      <ul class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {
+          guides.map((g) => (
+            <li>
+              <a href={url(`/guides/${g.slug}`)} class="flex h-full items-center gap-3 rounded-xl border border-line bg-white p-4 hover:border-brand-200 hover:text-brand-700">
+                <Icon name={g.icon} class="size-6 shrink-0 text-brand-700" />
+                <span class="text-sm font-bold">{g.shortTitle}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
 
   <section class="py-12 sm:py-16" aria-labelledby="articles-title">
     <div class="container-page">

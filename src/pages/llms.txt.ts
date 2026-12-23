@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { sortedArticles } from '@/data/articles';
 import { categories, getCategoryHref, sections } from '@/data/categories';
 import { siteConfig } from '@/config/site.config';
+import { guides } from '@/data/guides';
 import { url } from '@/lib/url';
 
 /**
@@ -48,6 +49,10 @@ export const GET: APIRoute = ({ site }) => {
     }
     lines.push('');
   }
+
+  lines.push('## テーマ別ガイド（関連記事のまとめ）', '');
+  for (const g of guides) lines.push(`- [${g.title}](${abs(`/guides/${g.slug}`)}): ${g.description}`);
+  lines.push('');
 
   lines.push('## 記事', '');
   for (const a of sortedArticles) {

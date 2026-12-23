@@ -1,0 +1,34 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/ui/Breadcrumb.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { guides } from '@/data/guides';
+import { siteConfig } from '@/config/site.config';
+import { url } from '@/lib/url';
+const description = `${siteConfig.city.name}の移住・暮らし、子育て、観光・おでかけ、交通・移動のテーマごとに、${siteConfig.siteName}の記事をまとめたページの一覧です。`;
+---
+
+<BaseLayout title="テーマ別ガイド" description={description}>
+  <div class="container-page max-w-5xl py-6 sm:py-10">
+    <Breadcrumb items={[{ label: 'テーマ別ガイド' }]} />
+    <h1 class="mt-5 text-2xl font-bold sm:text-3xl">テーマ別ガイド</h1>
+    <p class="mt-2 text-muted">目的に合わせて、関連する記事をまとめて読めるページです。</p>
+    <ul class="mt-8 grid gap-4 sm:grid-cols-2">
+      {
+        guides.map((g) => (
+          <li>
+            <a href={url(`/guides/${g.slug}`)} class="flex h-full gap-4 rounded-2xl border border-line p-5 hover:border-brand-200">
+              <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700">
+                <Icon name={g.icon} class="size-7" />
+              </span>
+              <span>
+                <span class="block text-lg font-bold">{g.shortTitle}</span>
+                <span class="mt-1 block text-sm leading-relaxed text-muted">{g.description}</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</BaseLayout>

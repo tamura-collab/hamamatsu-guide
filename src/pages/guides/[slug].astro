@@ -1,0 +1,113 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/ui/Breadcrumb.astro';
+import Icon from '@/components/ui/Icon.astro';
+import ArticleCard from '@/components/cards/ArticleCard.astro';
+import { guides, type Guide } from '@/data/guides';
+import { articles } from '@/data/articles';
+import { collectionPage } from '@/lib/structured-data';
+import { url } from '@/lib/url';
+
+export const getStaticPaths = (() => guides.map((guide) => ({ params: { slug: guide.slug }, props: { guide } }))) satisfies GetStaticPaths;
+
+const { guide } = Astro.props as { guide: Guide };
+const findArticle = (slug: string) => {
+  const a = articles.find((x) => x.slug === slug);
+  if (!a) throw new Error(`まとめページ ${guide.slug} に存在しない記事があります: ${slug}`);
+  return a;
+};
+const sections = guide.sections.map((s) => ({ ...s, items: s.articles.map(findArticle) }));
+const others = guides.filter((g) => g.slug !== guide.slug);
+
+const abs = (path: string) => (Astro.site ? new URL(url(path), Astro.site).href : url(path));
+const unique = [...new Set(guide.sections.flatMap((s) => s.articles))].map(findArticle);
+const listJsonLd = collectionPage({
+  url: abs(`/guides/${guide.slug}`),
+  name: guide.title,
+  description: guide.description,
+  websiteId: `${abs('/')}#website`,
+  items: unique.map((a) => ({ url: abs(`/articles/${a.slug}`), name: a.title })),
+});
+---
+
+<BaseLayout title={guide.title} description={guide.description}>
+  <script type="application/ld+json" set:html={JSON.stringify(listJsonLd)} slot="head" />
+  <div class="container-page max-w-5xl py-6 sm:py-10">
+    <Breadcrumb items={[{ label: 'テーマ別ガイド', href: '/guides' }, { label: guide.shortTitle }]} />
+
+    <header class="mt-5 flex items-start gap-4">
+      <span class="grid size-14 shrink-0 place-items-center rounded-2xl bg-brand-50 text-brand-700">
+        <Icon name={guide.icon} class="size-8" />
+      </span>
+      <div>
+        <h1 class="text-2xl leading-snug font-bold sm:text-3xl">{guide.title}</h1>
+        <p class="mt-2 text-muted">{guide.lead}</p>
+      </div>
+    </header>
+
+    <nav class="mt-6 rounded-xl border border-line bg-surface p-4" aria-label="このページの目次">
+      <p class="text-xs font-bold text-muted">目次</p>
+      <ol class="mt-2 grid gap-1 text-sm sm:grid-cols-2">
+        {
+          sections.map((s, i) => (
+            <li>
+              <a href={`#section-${i + 1}`} class="text-brand-700 hover:underline">
+                {i + 1}. {s.heading}
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+
+    {
+      sections.map((s, i) => (
+        <section id={`section-${i + 1}`} class="mt-10 scroll-mt-20" aria-labelledby={`section-${i + 1}-title`}>
+          <h2 id={`section-${i + 1}-title`} class="text-lg font-bold sm:text-xl">
+            {s.heading}
+          </h2>
+          <p class="mt-1 text-sm leading-relaxed text-muted">{s.text}</p>
+          <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+            {s.items.map((a) => (
+              <li>
+                <ArticleCard article={a} layout="horizontal" />
+              </li>
+            ))}
+          </ul>
+          {s.links && s.links.length > 0 && (
+            <ul class="mt-3 flex flex-wrap gap-2">
+              {s.links.map((l) => (
+                <li>
+                  <a
+                    href={url(l.href)}
+                    class="inline-flex items-center gap-1 rounded-full border border-brand-200 bg-brand-50 px-3 py-1.5 text-sm font-semibold text-brand-700 hover:border-brand-500"
+                  >
+                    {l.label}
+                    <Icon name="chevronRight" class="size-4" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ))
+    }
+
+    <section class="mt-14 border-t border-line pt-8" aria-labelledby="other-guides-title">
+      <h2 id="other-guides-title" class="text-lg font-bold">ほかのテーマ別ガイド</h2>
+      <ul class="mt-4 grid gap-3 sm:grid-cols-3">
+        {
+          others.map((g) => (
+            <li>
+              <a href={url(`/guides/${g.slug}`)} class="flex h-full items-center gap-3 rounded-xl border border-line p-4 hover:border-brand-200 hover:text-brand-700">
+                <Icon name={g.icon} class="size-6 shrink-0 text-brand-700" />
+                <span class="font-bold">{g.shortTitle}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+</BaseLayout>

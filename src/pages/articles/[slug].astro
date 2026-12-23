@@ -7,6 +7,7 @@ import Icon from '@/components/ui/Icon.astro';
 import PrBadge from '@/components/ui/PrBadge.astro';
 import { articles, formatDate, getRelatedArticles, type Article } from '@/data/articles';
 import ArticleCard from '@/components/cards/ArticleCard.astro';
+import { getGuidesForArticle } from '@/data/guides';
 import { categories, getCategoryHref, sections } from '@/data/categories';
 import { url } from '@/lib/url';
 import { siteConfig } from '@/config/site.config';
@@ -33,6 +34,8 @@ const html = (await body.compiledContent()).replace(/href="\/(?!\/)/g, `href="${
 const mentioned = getPlacesInArticle(article.slug, html);
 // 自動の関連記事（本文でまだリンクしていない記事から選ぶ）
 const relatedAuto = getRelatedArticles(article, html);
+// この記事が含まれるテーマ別ガイド
+const articleGuides = getGuidesForArticle(article.slug);
 
 // 記事画像（ファイルがある場合のみ）をリード文の下＝最初の見出し（h2）の直前に入れる
 const image = articleImage(article);
@@ -187,6 +190,24 @@ const faqJsonLd =
           <span>{siteConfig.city.shortName}の{category.title}を比較する</span>
           <Icon name="chevronRight" class="size-5 shrink-0" />
         </a>
+      )
+    }
+
+    {
+      articleGuides.length > 0 && (
+        <div class="mt-6 rounded-xl border border-brand-200 bg-brand-50 p-4">
+          <p class="text-xs font-bold text-brand-700">この記事を含むテーマ別ガイド</p>
+          <ul class="mt-2 flex flex-wrap gap-2">
+            {articleGuides.map((g) => (
+              <li>
+                <a href={url(`/guides/${g.slug}`)} class="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-sm font-bold text-ink ring-1 ring-brand-200 hover:text-brand-700">
+                  <Icon name={g.icon} class="size-4 text-brand-700" />
+                  {g.shortTitle}のまとめ
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       )
     }
 

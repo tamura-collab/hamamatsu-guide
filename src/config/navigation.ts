@@ -7,6 +7,7 @@ export interface NavItem {
 export const mainNav: NavItem[] = [
   { label: '暮らす', href: '/living' },
   { label: '訪れる', href: '/travel' },
+  { label: 'テーマ別ガイド', href: '/guides' },
   { label: '記事一覧', href: '/articles' },
 ];
 
