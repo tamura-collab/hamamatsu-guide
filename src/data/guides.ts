@@ -172,6 +172,74 @@ export const guides: Guide[] = [
       },
     ],
   },
+  {
+    slug: 'fitness',
+    title: '浜松の健康・フィットネスガイド｜ジム・ピラティス・ヨガ・外で体を動かす',
+    shortTitle: '健康・フィットネス',
+    description:
+      '浜松で運動を始めたい人・続けたい人のためのまとめページ。24時間ジムや総合クラブ、市営のトレーニング室の比較、マシンピラティスやホットヨガのスタジオ、ピラティスの基本、湖畔のジョギングや浜名湖のサイクリングまで、関連記事を整理しました。',
+    lead: 'ジムに通う、スタジオでレッスンを受ける、外で体を動かす。自分に合う運動の始め方を探してみてください。',
+    icon: 'dumbbell',
+    sections: [
+      {
+        heading: 'ジムに通う',
+        text: '24時間ジム、プールやサウナのある総合クラブ、女性専用、パーソナル、料金を抑えられる市営のトレーニング室まで、タイプ別に比べられます。',
+        articles: ['hamamatsu-gym-guide'],
+        links: [{ label: 'ジム・フィットネスを比較する', href: '/living/gym' }],
+      },
+      {
+        heading: 'ピラティス・ヨガを始める',
+        text: 'ピラティスとは何か、期待できること・できないこと、自宅でできる基本の動きと、浜松で通えるマシンピラティス・ホットヨガ・オンラインヨガのスタジオです。',
+        articles: ['pilates-beginners-guide', 'hamamatsu-yoga-pilates'],
+        links: [{ label: 'ピラティス・ヨガを比較する', href: '/living/yoga-pilates' }],
+      },
+      {
+        heading: '外で体を動かす',
+        text: '一周約6kmのコースがある佐鳴湖公園など、散歩やジョギングに向いた公園と、浜名湖のまわりを自転車で走るサイクリングです。',
+        articles: ['hamamatsu-parks-outdoor', 'hamamatsu-hamaichi-guide'],
+      },
+    ],
+  },
+  {
+    slug: 'car',
+    title: '浜松の車ガイド｜車を持つか・買い替え・売却・カーリース・レンタカー・駐車場',
+    shortTitle: '車の持ち方・使い方',
+    description:
+      '車社会の浜松で、車とどう付き合うかを考えるためのまとめページ。車なしで暮らせるかと維持費、車の売却や買い替え、古い車・多走行車の売り方、カーリース、必要なときだけ借りるレンタカー、浜松駅周辺の駐車場まで、関連記事を整理しました。',
+    lead: '持つ・手放す・借りる・停める。浜松での車との付き合い方を、場面ごとにまとめました。',
+    icon: 'car',
+    sections: [
+      {
+        heading: '車を持つか考える',
+        text: 'どのエリアなら車なしで暮らせるか、車を持つと毎月いくらかかるかなど、浜松の交通事情と維持費です。',
+        articles: ['hamamatsu-car-lifestyle'],
+      },
+      {
+        heading: '車を売る・買い替える',
+        text: '一括査定・出張査定・廃車買取の違いと選び方、年式の古い車や走行距離の多い車の売り方です。',
+        articles: ['car-buying-guide', 'kurasu-car-kaitori-carnext'],
+        links: [{ label: '車買取・売却を比較する', href: '/living/car-sell' }],
+      },
+      {
+        heading: 'カーリースで新車に乗る',
+        text: '頭金なし・月々定額で新車に乗れるカーリースと購入の違い、全国展開のサービスと浜松の地元店です。',
+        articles: ['hamamatsu-car-lease'],
+        links: [{ label: 'カーリースを比較する', href: '/living/car-lease' }],
+      },
+      {
+        heading: '必要なときだけ借りる',
+        text: '浜松駅周辺のレンタカーの借り方、乗り捨ての注意点、レンタカーで回る観光コースです。',
+        articles: ['hamamatsu-rentacar-guide', 'hamamatsu-rentacar-model-course'],
+        links: [{ label: 'レンタカーを比較する', href: '/travel/car-rental' }],
+      },
+      {
+        heading: '浜松駅周辺に停める',
+        text: '長時間・送迎・買い物の目的別に選ぶ駐車場と、浜松まちなかPクーポンの使い方です。',
+        articles: ['hamamatsu-parking-pcoupon'],
+        links: [{ label: '駐車場を比較する', href: '/travel/parking' }],
+      },
+    ],
+  },
 ];
 
 /** 記事が含まれるまとめページ */

@@ -242,7 +242,7 @@ npm run data:scrape -- --source=sample-fixture --dry-run   # 同梱のサンプ�
 - **URL**: 末尾スラッシュなし・拡張子なし（`/living/gym`）に統一。`build.format: 'file'` で `living/gym.html` として出力し、どのホスティングでも追加設定なしで配信されます
 - **sitemap の lastmod**: `integrations/lastmod.mjs` が、記事は `updatedAt`、詳細ページは掲載データの `updatedAt`、比較ページ・セクション・トップは配下で最も新しい日を lastmod として付けます
 - **記事 → 詳細ページの内部リンク**: 記事本文に名前が出てくる施設（と `relatedArticles` でその記事を挙げた施設）を、記事末尾に「この記事に登場する施設・サービスの詳細」として自動で一覧表示します（`getPlacesInArticle`）。広告ボタン・ビーコンは出しません
-- **テーマ別ガイド（ハブ）**: `src/data/guides.ts` で定義し、`/guides`（一覧）と `/guides/<slug>`（living・kids・sightseeing・access）を出力します。記事は slug で指定し、存在しない slug はビルド時にエラーになります。記事ページには「この記事を含むテーマ別ガイド」を自動表示し、トップ・ヘッダーナビ・`llms.txt` からもリンクします
+- **テーマ別ガイド（ハブ）**: `src/data/guides.ts` で定義し、`/guides`（一覧）と `/guides/<slug>`（living・kids・sightseeing・access・fitness・car）を出力します。記事は slug で指定し、存在しない slug はビルド時にエラーになります。記事ページには「この記事を含むテーマ別ガイド」を自動表示し、トップ・ヘッダーナビ・`llms.txt` からもリンクします
 - **記事末尾の自動の関連記事**: `getRelatedArticles`（`articles.ts`）が、タグ・カテゴリ・セクションの近さで点数を付け、本文でまだリンクしていない記事を最大4本「このテーマの記事をもっと読む」に表示します
 - **施設詳細ページの「ほかの〇〇と比べると」**: `comparePlace`（`places.ts`）が、同じカテゴリの掲載データと比べた順位や「あり」の件数を、データから自動で文章にします。紹介記事は `relatedArticles` に加え、記事本文に施設名が出てくるものも自動で表示します
 - **llms.txt**: `src/pages/llms.txt.ts` が、AI 検索・LLM 向けのサイト概要（比較ページと記事の一覧）をビルド時に生成します。記事やカテゴリを追加すると自動で反映されます
