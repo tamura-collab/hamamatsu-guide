@@ -504,9 +504,8 @@ export const articles: Article[] = [
     section: 'travel',
     category: 'car-rental',
     publishedAt: '2026-10-26',
-    updatedAt: '2026-12-18',
+    updatedAt: '2026-12-27',
     reviewBy: [
-      { date: '2026-12-28', what: '「ハマイチ2026」（2026年12月27日まで）が終わったので、「開催しています」の記述と「よくある質問」を更新する' },
       { date: '2027-09-01', what: '「ハマイチ2027」など今年のイベントの発表を確認する' },
     ],
     readingMinutes: 7,
@@ -940,9 +939,8 @@ export const articles: Article[] = [
     section: 'living',
     category: 'internet',
     publishedAt: '2026-10-11',
-    updatedAt: '2026-12-18',
+    updatedAt: '2026-12-27',
     reviewBy: [
-      { date: '2026-12-28', what: 'ソフトバンク光の「2026年12月1日から月額330円の値上げ予定と報じられている」の記述を、公式の料金で確認して更新する（値上げ予定日はすでに過ぎている）' },
       { date: '2027-04-01', what: '各社の月額料金・キャンペーンを公式情報で確認し直す' },
     ],
     imageUrl: '/images/articles/internet.jpg',

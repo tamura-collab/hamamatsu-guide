@@ -165,8 +165,8 @@
     "description": "NTTの光回線を使うコラボ光。ソフトバンク・ワイモバイルのスマホとセットで「おうち割 光セット」が適用できます。",
     "specs": {
       "lineType": "コラボ光",
-      "feeHouse": 5720,
-      "feeMansion": 4180,
+      "feeHouse": 6050,
+      "feeMansion": 4510,
       "maxSpeedGbps": 10,
       "setDiscount": "ソフトバンク・ワイモバイル",
       "setAu": false,
@@ -179,7 +179,7 @@
       "ソフトバンク・ワイモバイルのセット割（おうち割 光セット）",
       "1ギガ・10ギガのプラン"
     ],
-    "priceNote": "1ギガ・2年自動更新プランの月額（戸建て5,720円・マンション4,180円）。別途ホームゲートウェイ等の機器料がかかる場合あり。2026年12月1日から月額330円の値上げ予定と報じられています。",
+    "priceNote": "1ギガ・2年自動更新プランの月額（戸建て6,050円・マンション4,510円）。2026年12月1日に既存の料金プランの月額が330円値上げされました（2026年12月27日に公式サイトで確認）。公式サイトでは「SoftBank 光＋」の名称で案内されています。別途ホームゲートウェイ等の機器料がかかる場合あり。",
     "localNote": [
       {
         "type": "tip",
@@ -187,15 +187,15 @@
       }
     ],
     "source": "manual",
-    "fetchedAt": "2026-10-10",
+    "fetchedAt": "2026-12-27",
     "_sources": [
       "https://www.softbank.jp/internet/sbhikari/",
+      "https://www.softbank.jp/internet/sbhikari/price/",
       "https://microminister.co.jp/tokuhayanet/softbankhikari-ryoukin/",
       "https://hikari-erabi.jp/softbank-ryokin/"
     ],
     "_unverified": [
       "他社違約金の還元キャンペーンの現行条件（未確認のため不掲載）",
-      "2026年12月の料金改定の正式な内容",
       "おうち割 光セットの割引額（最大1,100円・1,650円で掲載が分かれる）",
       "「浜松市はワイモバイルユーザーが多い」等の地域の利用傾向（根拠がないため不掲載）"
     ]
