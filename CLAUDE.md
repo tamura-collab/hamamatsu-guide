@@ -7,6 +7,12 @@
 ## 概要
 浜松市の「暮らす（生活インフラの比較）」と「訪れる（観光・移動）」を扱う地域メディア。Astro 7 による静的サイトを Vercel に置き、A8.net のアフィリエイトで収益化している。
 
+## 期限付き情報の見直し（2026-12-27 追加）
+- 期間限定のイベント・申請期限・「2026年は〜」・「○年○月時点」の料金などは、`articles.ts` の各記事の `reviewBy` に「見直す日」と「見直す内容」を登録する。
+- 見直す日になると `npm run verify`（`npm run review:check`）がエラーになり、週1回（月曜9:17）の GitHub Actions（`.github/workflows/review-dates.yml`）が issue を作る。片付けば issue は自動で閉じる。
+- 見直しが済んだら、記事を直したうえで項目を消すか日付を進める。新しい記事に期限のある情報を書いたら、必ず登録する。
+- Vercel のビルドは `npm run build` なので、期限切れがあっても公開は止まらない。
+
 ## 必ず守ること
 - **コミット作成者は `tamura <tamura@omega-cp.com>` にする**（GitHub アカウントに登録されていないアドレスだと Vercel がデプロイを拒否する）。作業前に `git config user.name tamura && git config user.email tamura@omega-cp.com` を実行する。旧アドレス `tamura@pinganjapan.com` は 2026年12月以降使えなくなる見込みのため、新しいコミットには使わない。
 - 作業の前に `git pull` を実行する（ユーザーも `main` に直接 push することがある）。ブランチは `main` だけで、直接 push する。

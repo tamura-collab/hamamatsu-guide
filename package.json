@@ -15,7 +15,8 @@
     "data:scrape": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/scrape.mjs",
     "data:build": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/build-data.mjs",
     "data": "npm run data:mock && npm run data:build",
-    "verify": "npm run data:build -- --check && astro check && astro build"
+    "review:check": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/check-review-dates.mjs",
+    "verify": "npm run data:build -- --check && npm run review:check && astro check && astro build"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",

@@ -1,0 +1,44 @@
+# 期限付き情報の見直しチェック（週1回）
+# src/data/articles.ts の reviewBy で見直す日を過ぎた項目があれば、issue を作って知らせる。
+# すべて片付くと、次回のチェックで issue を自動で閉じる。
+name: 期限付き情報の見直しチェック
+
+on:
+  schedule:
+    - cron: '17 0 * * 1' # 毎週月曜 9:17（日本時間）
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 見直す日を過ぎた情報を調べる
+        id: review
+        run: |
+          set +e
+          REVIEW_REPORT=review-report.md node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/check-review-dates.mjs
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+      - name: issue で知らせる（片付いていれば閉じる）
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: 期限付き情報の見直しが必要です
+        run: |
+          number=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number // empty')
+          if [ "${{ steps.review.outputs.status }}" != "0" ]; then
+            if [ -n "$number" ]; then
+              gh issue edit "$number" --body-file review-report.md
+              gh issue comment "$number" --body "$(date -u -d '+9 hours' '+%Y-%m-%d') のチェックでも、見直しが必要な項目が残っています。"
+            else
+              gh issue create --title "$TITLE" --body-file review-report.md
+            fi
+          elif [ -n "$number" ]; then
+            gh issue close "$number" --comment "見直しが必要な項目がなくなったため閉じます。"
+          fi

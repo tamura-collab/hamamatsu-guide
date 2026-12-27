@@ -30,6 +30,19 @@ export interface Article {
   imageCredit?: ArticleSource;
   /** 記事のタグ（関連記事・タグ一覧用） */
   tags?: string[];
+  /**
+   * 期限付き情報の見直し予定（期間限定のイベント・申請期限・「2026年は〜」・「○年○月時点」の料金など）。
+   * date（YYYY-MM-DD、日本時間）になると npm run verify がエラーになり、週1回の GitHub Actions が issue で知らせる。
+   * 見直しが済んだら、記事を直したうえで項目を消すか、日付を次の見直し時期に進める。
+   */
+  reviewBy?: ArticleReview[];
+}
+
+export interface ArticleReview {
+  /** この日になったら見直す（期限の翌日などを入れる） */
+  date: string;
+  /** 見直す内容（何を確認して、どこを直すか） */
+  what: string;
 }
 
 // 記事のメタデータ。本文は src/data/articles/<slug>.md に置き、記事ページで読み込む。
@@ -44,6 +57,9 @@ export const articles: Article[] = [
     relatedCategories: ['car-rental'],
     publishedAt: '2026-12-14',
     updatedAt: '2026-12-18',
+    reviewBy: [
+      { date: '2027-10-01', what: '2027年の三ヶ日のみかん狩りの時期を確認し、「2026年は〜」を更新する。天浜線の転車台見学ツアー・きっぷの料金も確認する' },
+    ],
     readingMinutes: 8,
     isPr: false,
     tags: ['天竜', '三ヶ日', '天竜浜名湖鉄道', '浜名湖', '浜松観光', 'みかん狩り'],
@@ -67,6 +83,14 @@ export const articles: Article[] = [
     relatedCategories: ['hotel'],
     publishedAt: '2026-12-09',
     updatedAt: '2026-12-18',
+    reviewBy: [
+      { date: '2027-01-20', what: '2027年の浜松シティマラソンの日程を確認し、「2026年は〜」を更新する' },
+      { date: '2027-03-01', what: '2027年のはままつフラワーパークの夜間開園の日程を確認する' },
+      { date: '2027-04-01', what: '2027年の浜松まつりの日程・参加町数を確認する' },
+      { date: '2027-06-15', what: '2027年の浜名湖周辺の花火大会の日程を確認し、「2026年は〜」を更新する' },
+      { date: '2027-09-15', what: '2027年のハママツ・ジャズ・ウィークなど秋のイベントの日程を確認する' },
+      { date: '2027-11-08', what: '浜松国際ピアノコンクール（2027年11月7日まで予定）が終わったら、結果と次回の予定に更新する' },
+    ],
     readingMinutes: 6,
     isPr: false,
     tags: ['イベント', '浜松まつり', '花火大会', '浜名湖', '浜松観光', '季節'],
@@ -130,6 +154,9 @@ export const articles: Article[] = [
     relatedCategories: ['parking'],
     publishedAt: '2026-12-07',
     updatedAt: '2026-12-18',
+    reviewBy: [
+      { date: '2027-04-01', what: '舘山寺温泉行きのバスの運賃・時刻（資料によって異なる記載あり）と、動物園・フラワーパークの料金を確認し直す' },
+    ],
     readingMinutes: 6,
     isPr: false,
     tags: ['舘山寺', '浜名湖', 'アクセス', 'バス', 'レンタカー', '浜松観光'],
@@ -149,6 +176,9 @@ export const articles: Article[] = [
     category: 'express-bus',
     publishedAt: '2026-12-07',
     updatedAt: '2026-12-18',
+    reviewBy: [
+      { date: '2027-03-20', what: '高速バス（e-LineR など）のダイヤ改正・運賃改定の有無を確認する（「2026年12月時点」の情報）' },
+    ],
     readingMinutes: 7,
     isPr: false,
     tags: ['高速バス', '夜行バス', '大阪', '京都', '名古屋', '浜松駅'],
@@ -190,6 +220,9 @@ export const articles: Article[] = [
     category: 'rainy-day',
     publishedAt: '2026-11-26',
     updatedAt: '2026-12-18',
+    reviewBy: [
+      { date: '2027-11-08', what: '浜松国際ピアノコンクール（2027年11月7日まで予定）が終わったら、記述と「よくある質問」を更新する' },
+    ],
     readingMinutes: 7,
     isPr: false,
     tags: ['音楽', '楽器', 'ヤマハ', 'ピアノ', '浜松観光', 'カルチャー'],
@@ -230,6 +263,9 @@ export const articles: Article[] = [
     category: 'kids-school',
     publishedAt: '2026-11-16',
     updatedAt: '2026-12-18',
+    reviewBy: [
+      { date: '2027-06-15', what: '2027年の夏の水遊び広場の開設期間を確認し、「2026年は9月中旬まで」を更新する' },
+    ],
     readingMinutes: 7,
     isPr: false,
     tags: ['浜松暮らし', '子育て', '公園', '外遊び', '浜名湖', '週末のおでかけ'],
@@ -301,6 +337,9 @@ export const articles: Article[] = [
     relatedCategories: ['hotel', 'parking'],
     publishedAt: '2026-11-07',
     updatedAt: '2026-12-18',
+    reviewBy: [
+      { date: '2027-04-01', what: '2027年の浜松まつりの日程・参加町数・会場へのアクセスを確認し、「2026年は〜」を更新する' },
+    ],
     readingMinutes: 8,
     isPr: false,
     tags: ['浜松まつり', '凧揚げ', '御殿屋台', '地域文化', '移住', '浜松暮らし', '浜松観光'],
@@ -346,6 +385,10 @@ export const articles: Article[] = [
     category: 'moving',
     publishedAt: '2026-11-03',
     updatedAt: '2026-12-18',
+    reviewBy: [
+      { date: '2027-06-01', what: '人口（2026年8月1日現在）を最新の住民基本台帳人口に更新する' },
+      { date: '2027-10-01', what: '料金・営業時間など「2026年10月時点」の情報を、公式情報で確認し直す' },
+    ],
     readingMinutes: 7,
     isPr: false,
     tags: ['浜松の基本', '地域情報', '人口・気候', '行政区', '浜松暮らし'],
@@ -368,6 +411,10 @@ export const articles: Article[] = [
     category: 'kids-school',
     publishedAt: '2026-11-03',
     updatedAt: '2026-12-18',
+    reviewBy: [
+      { date: '2027-04-01', what: '令和9年度（2027年春）入試のWeb出願が終わったので、「〜になります」を実施後の書き方に直し、次年度の入試日程を確認する' },
+      { date: '2027-05-01', what: '「2026年11月時点」の入試情報を、令和10年度入試の発表で確認し直す' },
+    ],
     readingMinutes: 8,
     isPr: false,
     tags: ['教育', '子育て', '高校受験', '大学', '浜松暮らし'],
@@ -387,6 +434,9 @@ export const articles: Article[] = [
     category: 'moving',
     publishedAt: '2026-11-03',
     updatedAt: '2026-12-18',
+    reviewBy: [
+      { date: '2027-05-01', what: '料金・営業時間など「2026年11月時点」の情報を、公式情報で確認し直す' },
+    ],
     readingMinutes: 7,
     isPr: false,
     tags: ['テレワーク', 'コワーキング', '貸し会議室', '浜松駅', 'リモートワーク'],
@@ -407,6 +457,9 @@ export const articles: Article[] = [
     category: 'gourmet',
     publishedAt: '2026-11-03',
     updatedAt: '2026-12-18',
+    reviewBy: [
+      { date: '2027-05-01', what: '料金・営業時間など「2026年11月時点」の情報を、公式情報で確認し直す' },
+    ],
     readingMinutes: 6,
     isPr: false,
     tags: ['カフェ', '喫茶店', '浜松駅周辺', 'ひと休み', '浜松観光'],
@@ -428,6 +481,9 @@ export const articles: Article[] = [
     category: 'moving',
     publishedAt: '2026-10-31',
     updatedAt: '2026-12-18',
+    reviewBy: [
+      { date: '2027-10-01', what: '料金・営業時間など「2026年10月時点」の情報を、公式情報で確認し直す' },
+    ],
     readingMinutes: 7,
     isPr: false,
     tags: ['浜松暮らし', '伝統工芸', '遠州綿紬', '浜松注染', 'カルチャー', '移住'],
@@ -449,6 +505,10 @@ export const articles: Article[] = [
     category: 'car-rental',
     publishedAt: '2026-10-26',
     updatedAt: '2026-12-18',
+    reviewBy: [
+      { date: '2026-12-28', what: '「ハマイチ2026」（2026年12月27日まで）が終わったので、「開催しています」の記述と「よくある質問」を更新する' },
+      { date: '2027-09-01', what: '「ハマイチ2027」など今年のイベントの発表を確認する' },
+    ],
     readingMinutes: 7,
     isPr: false,
     tags: ['浜松観光', '浜名湖', 'ハマイチ', 'ドライブ', 'サイクリング'],
@@ -469,6 +529,9 @@ export const articles: Article[] = [
     category: 'moving',
     publishedAt: '2026-10-25',
     updatedAt: '2026-12-18',
+    reviewBy: [
+      { date: '2027-10-01', what: '料金・営業時間など「2026年10月時点」の情報を、公式情報で確認し直す' },
+    ],
     readingMinutes: 6,
     isPr: false,
     tags: ['浜松暮らし', '気候', 'からっ風', '移住', '生活の知恵'],
@@ -487,6 +550,10 @@ export const articles: Article[] = [
     category: 'moving',
     publishedAt: '2026-10-24',
     updatedAt: '2026-12-18',
+    reviewBy: [
+      { date: '2027-04-01', what: '浜名湖のアサリ採りの禁漁（2026年3月から）が続いているか確認する' },
+      { date: '2027-10-01', what: '料金・営業時間など「2026年10月時点」の情報を、公式情報で確認し直す' },
+    ],
     readingMinutes: 7,
     isPr: false,
     tags: ['浜松暮らし', '食文化', 'BBQ', '移住', '子育て'],
@@ -508,6 +575,9 @@ export const articles: Article[] = [
     category: 'car-sell',
     publishedAt: '2026-10-23',
     updatedAt: '2026-12-18',
+    reviewBy: [
+      { date: '2027-04-01', what: '料金・営業時間など「2026年10月時点」の情報を、公式情報で確認し直す' },
+    ],
     readingMinutes: 6,
     isPr: true,
     tags: ['浜松暮らし', '車買取', '廃車', 'カーネクスト', '節約'],
@@ -526,6 +596,9 @@ export const articles: Article[] = [
     category: 'moving',
     publishedAt: '2026-10-22',
     updatedAt: '2026-12-18',
+    reviewBy: [
+      { date: '2027-04-01', what: '料金・営業時間など「2026年10月時点」の情報を、公式情報で確認し直す' },
+    ],
     readingMinutes: 6,
     isPr: true,
     tags: ['浜松暮らし', '引越し', 'ズバット引越し比較', '節約'],
@@ -543,6 +616,9 @@ export const articles: Article[] = [
     category: 'kids-school',
     publishedAt: '2026-10-18',
     updatedAt: '2026-12-18',
+    reviewBy: [
+      { date: '2027-04-01', what: '料金・営業時間など「2026年10月時点」の情報を、公式情報で確認し直す' },
+    ],
     readingMinutes: 7,
     isPr: true,
     tags: ['子育て', '習い事', '英会話', '教育', '浜松暮らし'],
@@ -563,6 +639,9 @@ export const articles: Article[] = [
     category: 'moving',
     publishedAt: '2026-10-18',
     updatedAt: '2026-12-18',
+    reviewBy: [
+      { date: '2027-10-01', what: '料金・営業時間など「2026年10月時点」の情報を、公式情報で確認し直す' },
+    ],
     readingMinutes: 7,
     isPr: false,
     tags: ['コラム', '暮らし', '杏林堂', 'ローカル文化', '浜松暮らし'],
@@ -584,6 +663,9 @@ export const articles: Article[] = [
     category: 'moving',
     publishedAt: '2026-10-16',
     updatedAt: '2026-12-18',
+    reviewBy: [
+      { date: '2027-04-01', what: '新幹線・在来線の定期代と所要時間、移住支援金の令和9年度の内容を確認する（「2026年10月時点」の情報）' },
+    ],
     readingMinutes: 8,
     isPr: false,
     tags: ['新幹線通勤', 'テレワーク', '移住・転勤', '住みやすさ', '浜松暮らし'],
@@ -603,6 +685,9 @@ export const articles: Article[] = [
     category: 'yoga-pilates',
     publishedAt: '2026-10-15',
     updatedAt: '2026-12-18',
+    reviewBy: [
+      { date: '2027-04-01', what: '料金・営業時間など「2026年10月時点」の情報を、公式情報で確認し直す' },
+    ],
     readingMinutes: 7,
     isPr: true,
     tags: ['ピラティス', 'ヨガ', '美容・健康', '浜松'],
@@ -625,6 +710,9 @@ export const articles: Article[] = [
     category: 'moving',
     publishedAt: '2026-10-14',
     updatedAt: '2026-12-18',
+    reviewBy: [
+      { date: '2027-04-01', what: '料金・営業時間など「2026年10月時点」の情報を、公式情報で確認し直す' },
+    ],
     readingMinutes: 6,
     isPr: true,
     tags: ['引越し', '移住・転勤', '不用品処分', '浜松暮らし'],
@@ -642,6 +730,9 @@ export const articles: Article[] = [
     category: 'car-rental',
     publishedAt: '2026-10-14',
     updatedAt: '2026-12-18',
+    reviewBy: [
+      { date: '2027-04-01', what: '料金・営業時間など「2026年10月時点」の情報を、公式情報で確認し直す' },
+    ],
     readingMinutes: 8,
     isPr: true,
     tags: ['レンタカー', '観光・出張', '比較', '浜松駅', '乗り捨て', '新幹線'],
@@ -666,6 +757,9 @@ export const articles: Article[] = [
     category: 'car-lease',
     publishedAt: '2026-10-14',
     updatedAt: '2026-12-18',
+    reviewBy: [
+      { date: '2027-04-01', what: '料金・営業時間など「2026年10月時点」の情報を、公式情報で確認し直す' },
+    ],
     readingMinutes: 7,
     isPr: true,
     tags: ['カーリース', '維持費', '車社会', '浜松暮らし'],
@@ -687,6 +781,9 @@ export const articles: Article[] = [
     category: 'moving',
     publishedAt: '2026-10-14',
     updatedAt: '2026-12-18',
+    reviewBy: [
+      { date: '2027-04-01', what: '令和9年度（2027年度）の移住支援制度（移住支援金・ハマライフ住宅取得費等助成など）と家賃相場を確認し直す' },
+    ],
     readingMinutes: 9,
     isPr: false,
     tags: ['移住・転勤', '助成金', '子育て・教育', '住みやすさ', '浜松暮らし'],
@@ -706,6 +803,9 @@ export const articles: Article[] = [
     category: 'moving',
     publishedAt: '2026-10-14',
     updatedAt: '2026-12-18',
+    reviewBy: [
+      { date: '2027-04-01', what: '家賃相場（2026年10月時点）と、区の情報（2025年10月時点）を確認し直す' },
+    ],
     readingMinutes: 8,
     isPr: false,
     tags: ['移住・転勤', '住みやすさ', '中央区', '浜名区', '天竜区'],
@@ -724,6 +824,9 @@ export const articles: Article[] = [
     category: 'car-sell',
     publishedAt: '2026-10-13',
     updatedAt: '2026-12-18',
+    reviewBy: [
+      { date: '2027-04-01', what: '料金・営業時間など「2026年10月時点」の情報を、公式情報で確認し直す' },
+    ],
     imageUrl: '/images/articles/car-lifestyle.jpg',
     imageAlt: '電車が走る街並みのイメージ',
     readingMinutes: 7,
@@ -742,6 +845,9 @@ export const articles: Article[] = [
     category: 'rainy-day',
     publishedAt: '2026-10-13',
     updatedAt: '2026-12-18',
+    reviewBy: [
+      { date: '2027-04-01', what: '料金・営業時間など「2026年10月時点」の情報を、公式情報で確認し直す' },
+    ],
     imageUrl: '/images/articles/hamamatsu-castle.jpg',
     imageAlt: '浜松城',
     readingMinutes: 7,
@@ -762,6 +868,9 @@ export const articles: Article[] = [
     category: 'car-sell',
     publishedAt: '2026-10-12',
     updatedAt: '2026-12-18',
+    reviewBy: [
+      { date: '2027-04-01', what: '料金・営業時間など「2026年10月時点」の情報を、公式情報で確認し直す' },
+    ],
     imageUrl: '/images/articles/car-buying.jpg',
     imageAlt: '車のイメージ',
     readingMinutes: 7,
@@ -783,6 +892,9 @@ export const articles: Article[] = [
     category: 'rainy-day',
     publishedAt: '2026-10-12',
     updatedAt: '2026-12-18',
+    reviewBy: [
+      { date: '2027-04-01', what: '料金・営業時間など「2026年10月時点」の情報を、公式情報で確認し直す' },
+    ],
     imageUrl: '/images/articles/hamamatsu-station.jpg',
     imageAlt: 'JR浜松駅前のアクトタワーと駅ビル「メイワン」',
     readingMinutes: 6,
@@ -804,6 +916,9 @@ export const articles: Article[] = [
     category: 'express-bus',
     publishedAt: '2026-10-11',
     updatedAt: '2026-12-18',
+    reviewBy: [
+      { date: '2027-03-20', what: '新幹線・高速バスのダイヤ改正と料金の改定の有無を確認する' },
+    ],
     imageUrl: '/images/articles/highway-bus.jpg',
     imageAlt: '高速バスのイメージ',
     readingMinutes: 6,
@@ -826,6 +941,10 @@ export const articles: Article[] = [
     category: 'internet',
     publishedAt: '2026-10-11',
     updatedAt: '2026-12-18',
+    reviewBy: [
+      { date: '2026-12-28', what: 'ソフトバンク光の「2026年12月1日から月額330円の値上げ予定と報じられている」の記述を、公式の料金で確認して更新する（値上げ予定日はすでに過ぎている）' },
+      { date: '2027-04-01', what: '各社の月額料金・キャンペーンを公式情報で確認し直す' },
+    ],
     imageUrl: '/images/articles/internet.jpg',
     imageAlt: 'インターネット回線のイメージ',
     readingMinutes: 6,
@@ -847,6 +966,9 @@ export const articles: Article[] = [
     category: 'parking',
     publishedAt: '2026-10-10',
     updatedAt: '2026-12-18',
+    reviewBy: [
+      { date: '2027-04-01', what: '料金・営業時間など「2026年10月時点」の情報を、公式情報で確認し直す' },
+    ],
     imageUrl: '/images/articles/parking.jpg',
     imageAlt: '駐車場のイメージ',
     readingMinutes: 7,
@@ -887,6 +1009,9 @@ export const articles: Article[] = [
     category: 'gourmet',
     publishedAt: '2026-10-08',
     updatedAt: '2026-12-18',
+    reviewBy: [
+      { date: '2027-04-01', what: '2022年10月時点の掲載情報を含む店舗の料金・営業時間を、各店の公式情報で確認し直す' },
+    ],
     readingMinutes: 7,
     isPr: true,
     sources: [
