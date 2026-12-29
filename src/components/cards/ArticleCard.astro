@@ -4,7 +4,7 @@ import PrBadge from '@/components/ui/PrBadge.astro';
 import { categories, sections } from '@/data/categories';
 import { formatDate, type Article } from '@/data/articles';
 import { url } from '@/lib/url';
-import { articleImage } from '@/lib/article-image';
+import { articleImage, imageSrc } from '@/lib/article-image';
 
 interface Props {
   article: Article;
@@ -39,7 +39,7 @@ const image = articleImage(article);
       {
         image ? (
           <img
-            src={url(image.src)}
+            src={imageSrc(image.src, 600)}
             alt={image.alt}
             loading="lazy"
             decoding="async"

@@ -28,6 +28,11 @@ export interface Article {
   imageAlt?: string;
   /** 画像の出典（クレジット表記が必要な素材のみ） */
   imageCredit?: ArticleSource;
+  /**
+   * Unsplash API で選んだ写真。API の規約により、画像は images.unsplash.com の URL を直接表示し（imageUrl）、
+   * 撮影者と Unsplash へのリンク付きのクレジットを表示する。
+   */
+  unsplash?: { photographer: string; profileUrl: string; photoUrl: string };
   /** 記事のタグ（関連記事・タグ一覧用） */
   tags?: string[];
   /**
@@ -63,6 +68,9 @@ export const articles: Article[] = [
     readingMinutes: 8,
     isPr: false,
     tags: ['天竜', '三ヶ日', '天竜浜名湖鉄道', '浜名湖', '浜松観光', 'みかん狩り'],
+    imageUrl: "https://images.unsplash.com/photo-1560089168-fead75462d2e?ixid=M3wxMTc4ODA3fDB8MXxzZWFyY2h8MXx8amFwYW4lMjBsb2NhbCUyMHRyYWluJTIwY291bnRyeXNpZGV8ZW58MHwwfHx8MTc5ODUzODE3MHww&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=bottom&auto=format&q=70",
+    imageAlt: "田園を走るローカル線のイメージ",
+    unsplash: { photographer: "Yoko Correia Nishimiya", profileUrl: "https://unsplash.com/@nishimiyaphotography", photoUrl: "https://unsplash.com/photos/view-of-white-train-during-daytime-jVqbGAXzxok" },
     sources: [
       { label: '静岡県 天竜浜名湖鉄道の概要', url: 'https://www.pref.shizuoka.jp/machizukuri/kotsunetwork/1029731.html' },
       { label: 'じゃらんnet 天竜二俣駅「転車台＆鉄道歴史館見学ツアー」', url: 'https://www.jalan.net/kankou/spt_guide000000179802/' },
@@ -94,6 +102,9 @@ export const articles: Article[] = [
     readingMinutes: 6,
     isPr: false,
     tags: ['イベント', '浜松まつり', '花火大会', '浜名湖', '浜松観光', '季節'],
+    imageUrl: "https://images.unsplash.com/photo-1548386135-b47fa5a79ae6?ixid=M3wxMTc4ODA3fDB8MXxzZWFyY2h8MXx8ZmlyZXdvcmtzJTIwamFwYW58ZW58MHwwfHx8MTc5ODUzODE3MHww&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=70",
+    imageAlt: "湖上に上がる花火のイメージ",
+    unsplash: { photographer: "MIO ITO", profileUrl: "https://unsplash.com/@mioitophotography", photoUrl: "https://unsplash.com/photos/mirror-photography-of-fireworks-display-U8OYfPBceWE" },
     sources: [
       { label: 'RUNNET 第22回浜松シティマラソン', url: 'https://runnet.jp/cgi-bin/?id=380875' },
       { label: '静岡新聞アットエス はままつフラワーパーク', url: 'https://www.at-s.com/event/article/115583' },
@@ -137,6 +148,9 @@ export const articles: Article[] = [
     readingMinutes: 7,
     isPr: false,
     tags: ['レンタカー', 'モデルコース', '浜名湖', '新幹線', '浜松観光'],
+    imageUrl: "https://images.unsplash.com/photo-1774156890843-d30e8b7bfca2?ixid=M3wxMTc4ODA3fDB8MXxzZWFyY2h8NHx8amFwYW4lMjBsb2NhbCUyMHRyYWluJTIwY291bnRyeXNpZGV8ZW58MHwwfHx8MTc5ODUzODE3MHww&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=70",
+    imageAlt: "田園の道を走る車のイメージ",
+    unsplash: { photographer: "Bobby Youstra", profileUrl: "https://unsplash.com/@insighted", photoUrl: "https://unsplash.com/photos/red-car-driving-on-a-road-through-green-rice-fields-mGn2V7Ngr2g" },
     sources: [
       { label: 'オリックスレンタカー 浜松駅前店', url: 'https://car.orix.co.jp/shops/?shops_pk=476' },
       { label: '航空自衛隊浜松広報館（利用案内）', url: 'https://www.mod.go.jp/asdf/airpark/guide/index.html' },
@@ -160,6 +174,9 @@ export const articles: Article[] = [
     readingMinutes: 6,
     isPr: false,
     tags: ['舘山寺', '浜名湖', 'アクセス', 'バス', 'レンタカー', '浜松観光'],
+    imageUrl: "https://images.unsplash.com/photo-1592158143642-aa5309890f32?ixid=M3wxMTc4ODA3fDB8MXxzZWFyY2h8NjB8fGhhbWFtYXRzdXxlbnwwfHx8fDE3OTg1MzgwOTZ8MA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=70",
+    imageAlt: "浜松の駅前を走るタクシー",
+    unsplash: { photographer: "Tommy Chen", profileUrl: "https://unsplash.com/@chentommaiii", photoUrl: "https://unsplash.com/photos/cars-parked-on-side-of-the-road-near-high-rise-buildings-during-daytime-TD0_H4Az18M" },
     sources: [
       { label: 'NAVITIME 浜松駅から舘山寺温泉までのバス乗換案内', url: 'https://www.navitime.co.jp/bustransit/search?orvStationCode=00025670&dnvStationCode=00037052' },
       { label: '遠鉄バス 浜松駅から浜名湖パルパルの発着時刻表（30系統）', url: 'https://transfer-cloud.navitime.biz/entetsu/trips?departure-busstop=00460001&arrival-busstop=00460044' },
@@ -182,6 +199,9 @@ export const articles: Article[] = [
     readingMinutes: 7,
     isPr: false,
     tags: ['高速バス', '夜行バス', '大阪', '京都', '名古屋', '浜松駅'],
+    imageUrl: "https://images.unsplash.com/photo-1592158138661-99bb17c38d0b?ixid=M3wxMTc4ODA3fDB8MXxzZWFyY2h8MXx8aGFtYW1hdHN1fGVufDB8fHx8MTc5ODUzODA5Nnww&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=70",
+    imageAlt: "浜松駅前のバスターミナルとビル群",
+    unsplash: { photographer: "Tommy Chen", profileUrl: "https://unsplash.com/@chentommaiii", photoUrl: "https://unsplash.com/photos/cars-parked-on-parking-lot-near-high-rise-buildings-during-daytime-TeL00Lt9vJU" },
     sources: [
       { label: '遠鉄高速バス e-LineR 京都線 運賃', url: 'https://www.e-liner.jp/kyoto/fare.php' },
       { label: '遠鉄高速バス e-LineR 大阪線 運賃', url: 'https://www.e-liner.jp/osaka/fare.php' },
@@ -202,6 +222,9 @@ export const articles: Article[] = [
     readingMinutes: 6,
     isPr: false,
     tags: ['やらまいか', '遠州弁', '方言', '浜松の文化', 'ものづくり', '浜松暮らし'],
+    imageUrl: "https://images.unsplash.com/photo-1574775332594-6ec23d0d150a?ixid=M3wxMTc4ODA3fDB8MXxzZWFyY2h8NTd8fGhhbWFtYXRzdXxlbnwwfHx8fDE3OTg1MzgwOTZ8MA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=70",
+    imageAlt: "ヤマハのピアノ",
+    unsplash: { photographer: "Thuy Duong Nguyen", profileUrl: "https://unsplash.com/@duonguyen", photoUrl: "https://unsplash.com/photos/brown-and-white-yamaha-piano-8tQPCBjx_6M" },
     sources: [
       { label: '浜松市 市長コラム（やらまいか精神）', url: 'https://www.city.hamamatsu.shizuoka.jp/koho2/room/break/e2708.html' },
       { label: 'Wikipedia Shizuoka dialect（勧誘の「まいか」・推量の「だら」「ら」）', url: 'https://en.wikipedia.org/wiki/Shizuoka_dialect' },
@@ -226,6 +249,9 @@ export const articles: Article[] = [
     readingMinutes: 7,
     isPr: false,
     tags: ['音楽', '楽器', 'ヤマハ', 'ピアノ', '浜松観光', 'カルチャー'],
+    imageUrl: "https://images.unsplash.com/photo-1772115129416-f3a51facfd06?ixid=M3wxMTc4ODA3fDB8MXxzZWFyY2h8NTN8fGhhbWFtYXRzdXxlbnwwfHx8fDE3OTg1MzgwOTZ8MA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=70",
+    imageAlt: "浜松市楽器博物館に展示されている古いピアノの鍵盤",
+    unsplash: { photographer: "Azalea", profileUrl: "https://unsplash.com/@azacat", photoUrl: "https://unsplash.com/photos/close-up-of-antique-piano-keys-with-mother-of-pearl-inlay-4XPCQTr4Ub0" },
     sources: [
       { label: 'ヤマハ 沿革（日本楽器製造の設立）', url: 'https://www.yamaha.com/ja/about/history/' },
       { label: '愛知教育大学 浜松における楽器工業の変容（論文）', url: 'https://aue.repo.nii.ac.jp/record/6894/files/chiri675564.pdf' },
@@ -249,6 +275,9 @@ export const articles: Article[] = [
     readingMinutes: 8,
     isPr: false,
     tags: ['ピラティス', 'マシンピラティス', '美容・健康', '運動習慣', '初心者'],
+    imageUrl: "https://images.unsplash.com/photo-1747239685045-fcbcf98985db?ixid=M3wxMTc4ODA3fDB8MXxzZWFyY2h8Mnx8cGlsYXRlc3xlbnwwfDB8fHwxNzk4NTM4MTcxfDA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=70",
+    imageAlt: "マシンピラティスのイメージ",
+    unsplash: { photographer: "ROXANA POPOVICI", profileUrl: "https://unsplash.com/@roxanarxx", photoUrl: "https://unsplash.com/photos/woman-does-pilates-on-a-machine-in-a-studio-5JQxj-zc5ng" },
     sources: [
       { label: 'PBS American Experience: The Great War and Mr. Pilates', url: 'https://www.pbs.org/wgbh/americanexperience/features/the-great-war-mr-pilates' },
       { label: 'Cochrane: Pilates for low back pain（2015）', url: 'https://www.cochrane.org/evidence/CD010265' },
@@ -269,6 +298,9 @@ export const articles: Article[] = [
     readingMinutes: 7,
     isPr: false,
     tags: ['浜松暮らし', '子育て', '公園', '外遊び', '浜名湖', '週末のおでかけ'],
+    imageUrl: "https://images.unsplash.com/photo-1601057398694-e2e8374ad2d8?ixid=M3wxMTc4ODA3fDB8MXxzZWFyY2h8MjR8fGhhbWFtYXRzdXxlbnwwfHx8fDE3OTg1MzgwOTZ8MA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=70",
+    imageAlt: "海辺の砂丘のイメージ",
+    unsplash: { photographer: "Steven Chua", profileUrl: "https://unsplash.com/@stevenckc", photoUrl: "https://unsplash.com/photos/brown-sand-near-body-of-water-under-blue-sky-during-daytime-Nt6WmmuLtg0" },
     sources: [
       { label: '静岡新聞アットエス 浜名湖ガーデンパーク', url: 'https://www.at-s.com/spot/article/138517' },
       { label: '浜松市動物園（公式）', url: 'https://www.city.hamamatsu.shizuoka.jp/hamazoo/' },
@@ -316,6 +348,9 @@ export const articles: Article[] = [
     readingMinutes: 7,
     isPr: false,
     tags: ['観光', '歴史', '徳川家康', 'パワースポット', '浜松観光'],
+    imageUrl: "https://images.unsplash.com/photo-1601305355182-9c448773d611?ixid=M3wxMTc4ODA3fDB8MXxzZWFyY2h8Mnx8aGFtYW1hdHN1fGVufDB8fHx8MTc5ODUzODA5Nnww&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=70",
+    imageAlt: "浜松城の天守と石垣",
+    unsplash: { photographer: "Steven Chua", profileUrl: "https://unsplash.com/@stevenckc", photoUrl: "https://unsplash.com/photos/black-and-white-house-under-blue-sky-during-daytime-48LhBM0PU4Y" },
     sources: [
       { label: '浜松市 家康公と浜松（浜松城に17年間在城）', url: 'https://www.city.hamamatsu.shizuoka.jp/ieyasu/promotion/index.html' },
       { label: '観光庁 多言語解説文 浜松城公園：出世城について', url: 'https://www.mlit.go.jp/tagengo-db/R2-01335.html' },
@@ -366,6 +401,9 @@ export const articles: Article[] = [
     readingMinutes: 7,
     isPr: false,
     tags: ['浜松暮らし', '子育て', '室内遊び場', '浜松こども館', '浜松科学館', '雨の日'],
+    imageUrl: "https://images.unsplash.com/photo-1656850713613-e4b663338bff?ixid=M3wxMTc4ODA3fDB8MXxzZWFyY2h8MXx8aW5kb29yJTIwcGxheWdyb3VuZHxlbnwwfDB8fHwxNzk4NTM4MTcxfDA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=70",
+    imageAlt: "すべり台とボールプールのある室内遊び場のイメージ",
+    unsplash: { photographer: "Luna Wang", profileUrl: "https://unsplash.com/@lunawangjl", photoUrl: "https://unsplash.com/photos/a-green-cage-with-a-yellow-cloth-from-it-DvgcYTZIsTU" },
     sources: [
       { label: '静岡新聞アットエス 浜松こども館', url: 'https://www.at-s.com/spot/article/138498' },
       { label: '浜松経済新聞 浜松こども館がリニューアル', url: 'https://hamamatsu.keizai.biz/headline/2733/' },
@@ -392,6 +430,9 @@ export const articles: Article[] = [
     readingMinutes: 7,
     isPr: false,
     tags: ['浜松の基本', '地域情報', '人口・気候', '行政区', '浜松暮らし'],
+    imageUrl: "https://images.unsplash.com/photo-1741121623903-0c7fb217374d?ixid=M3wxMTc4ODA3fDB8MXxzZWFyY2h8MTV8fGhhbWFtYXRzdXxlbnwwfHx8fDE3OTg1MzgwOTZ8MA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=70",
+    imageAlt: "アクトタワーが見える浜松の街並み",
+    unsplash: { photographer: "Thuy Duong Nguyen", profileUrl: "https://unsplash.com/@duonguyen", photoUrl: "https://unsplash.com/photos/cityscape-featuring-buildings-and-a-tall-tower-Iv-P-vdBn5s" },
     sources: [
       { label: '浜松市 人口・世帯数（住民基本台帳）', url: 'https://www.city.hamamatsu.shizuoka.jp/gyousei/library/1_jinkou-setai/002_jinkou.html' },
       { label: '浜松市 立地環境（面積）', url: 'https://www.city.hamamatsu.shizuoka.jp/yuchi/invite/location/location.html' },
@@ -418,6 +459,9 @@ export const articles: Article[] = [
     readingMinutes: 8,
     isPr: false,
     tags: ['教育', '子育て', '高校受験', '大学', '浜松暮らし'],
+    imageUrl: "https://images.unsplash.com/photo-1573523179951-a6ba9385e1f2?ixid=M3wxMTc4ODA3fDB8MXxzZWFyY2h8NDV8fGhhbWFtYXRzdXxlbnwwfHx8fDE3OTg1MzgwOTZ8MA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=70",
+    imageAlt: "静岡大学浜松キャンパスの駐輪場",
+    unsplash: { photographer: "Thuy Duong Nguyen", profileUrl: "https://unsplash.com/@duonguyen", photoUrl: "https://unsplash.com/photos/a-row-of-bicycles-parked-next-to-each-other-I6iCg7xvMSw" },
     sources: [
       { label: '静岡県 公立高校入試のWeb出願（令和9年度入試から）', url: 'https://www.pref.shizuoka.jp/kodomokyoiku/school/kyoiku/1003764/1003891/1082226.html' },
       { label: '静岡県 併設型中高一貫校の定員（令和8年度）', url: 'https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/031/870/r8heisetsugatateiin.pdf' },
@@ -487,6 +531,9 @@ export const articles: Article[] = [
     readingMinutes: 7,
     isPr: false,
     tags: ['浜松暮らし', '伝統工芸', '遠州綿紬', '浜松注染', 'カルチャー', '移住'],
+    imageUrl: "https://images.unsplash.com/photo-1714334545186-13b7bfaee619?ixid=M3wxMTc4ODA3fDB8MXxzZWFyY2h8NjJ8fGhhbWFtYXRzdXxlbnwwfHx8fDE3OTg1MzgwOTd8MA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=70",
+    imageAlt: "歌川広重『東海道五十三次・浜松』",
+    unsplash: { photographer: "Art Institute of Chicago", profileUrl: "https://unsplash.com/@artchicago", photoUrl: "https://unsplash.com/photos/a-painting-of-a-village-with-a-lot-of-people-walking-around-is4O4rPP50I" },
     sources: [
       { label: '浜松市 浜松のものづくりのルーツ', url: 'https://www.city.hamamatsu.shizuoka.jp/documents/70476/10root.pdf' },
       { label: 'スズキ 創業の歴史', url: 'https://www.suzuki.co.jp/release/d/2020/0315/' },
@@ -511,6 +558,9 @@ export const articles: Article[] = [
     readingMinutes: 7,
     isPr: false,
     tags: ['浜松観光', '浜名湖', 'ハマイチ', 'ドライブ', 'サイクリング'],
+    imageUrl: "https://images.unsplash.com/photo-1749045418640-0b36dd5f1986?ixid=M3wxMTc4ODA3fDB8MXxzZWFyY2h8M3x8bGFrZSUyMGN5Y2xpbmd8ZW58MHwwfHx8MTc5ODUzODE3Mnww&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=70",
+    imageAlt: "湖畔に止めた自転車のイメージ",
+    unsplash: { photographer: "Arpit Sharma", profileUrl: "https://unsplash.com/@sarpit", photoUrl: "https://unsplash.com/photos/a-bicycle-rests-by-a-tranquil-lake-AxfLIsChl9Y" },
     sources: [
       { label: 'JR東海 弁天島サイクルゲート開業（ニュースリリース）', url: 'https://jr-central.co.jp/news/release/_pdf/000044302.pdf' },
       { label: 'トラベル Watch 弁天島サイクルゲート', url: 'https://travel.watch.impress.co.jp/docs/news/2015299.html' },
@@ -534,6 +584,9 @@ export const articles: Article[] = [
     readingMinutes: 6,
     isPr: false,
     tags: ['浜松暮らし', '気候', 'からっ風', '移住', '生活の知恵'],
+    imageUrl: "https://images.unsplash.com/photo-1638537197225-bab0fb9b15bf?ixid=M3wxMTc4ODA3fDB8MXxzZWFyY2h8MjF8fGhhbWFtYXRzdXxlbnwwfHx8fDE3OTg1MzgwOTZ8MA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=70",
+    imageAlt: "夕日が沈む浜松の街並み",
+    unsplash: { photographer: "Thuy Duong Nguyen", profileUrl: "https://unsplash.com/@duonguyen", photoUrl: "https://unsplash.com/photos/the-sun-is-setting-over-a-city-skyline-_EnNnSvwA5w" },
     sources: [
       { label: '浜松市 浜松の自然（気候・日照時間）', url: 'https://www.city.hamamatsu.shizuoka.jp/koho2/intro/shizen01.html' },
       { label: '浜松市 太陽光発電導入量 日本一', url: 'https://www.city.hamamatsu.shizuoka.jp/shin-ene/new_ene/solar/nipponiti.html' },
@@ -580,6 +633,9 @@ export const articles: Article[] = [
     readingMinutes: 6,
     isPr: true,
     tags: ['浜松暮らし', '車買取', '廃車', 'カーネクスト', '節約'],
+    imageUrl: "https://images.unsplash.com/photo-1643804926339-e94f0a655185?ixid=M3wxMTc4ODA3fDB8MXxzZWFyY2h8MXx8cmVudGFsJTIwY2FyJTIwa2V5c3xlbnwwfDB8fHwxNzk4NTM4MTcxfDA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=70",
+    imageAlt: "車の鍵のイメージ",
+    unsplash: { photographer: "Filip Szalbot", profileUrl: "https://unsplash.com/@fess0", photoUrl: "https://unsplash.com/photos/a-bunch-of-keys-sitting-on-top-of-a-wooden-table-PxiAc1aElFQ" },
     sources: [
       { label: 'カーネクスト 浜松市の車買取', url: 'https://carnext.jp/shizuoka/hamamatsushi/' },
       { label: 'カーネクスト 浜松市天竜区の廃車買取', url: 'https://carnext.jp/shizuoka/hamamatsushitenryuuku/' },
@@ -601,6 +657,9 @@ export const articles: Article[] = [
     readingMinutes: 6,
     isPr: true,
     tags: ['浜松暮らし', '引越し', 'ズバット引越し比較', '節約'],
+    imageUrl: "https://images.unsplash.com/photo-1714647211902-bb711d643a17?ixid=M3wxMTc4ODA3fDB8MXxzZWFyY2h8Mnx8bW92aW5nJTIwYm94ZXN8ZW58MHwwfHx8MTc5ODUzODE3MXww&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=70",
+    imageAlt: "引越しの荷物を運ぶイメージ",
+    unsplash: { photographer: "Vitaly Gariev", profileUrl: "https://unsplash.com/@silverkblack", photoUrl: "https://unsplash.com/photos/a-woman-moving-boxes-in-a-living-room-wS40ELZROLE" },
     sources: [
       { label: 'ズバット引越し比較 ご利用ガイド', url: 'https://www.zba.jp/hikkoshi/guide/' },
       { label: '引越し侍', url: 'https://hikkoshizamurai.jp/' },
@@ -668,6 +727,9 @@ export const articles: Article[] = [
     readingMinutes: 8,
     isPr: false,
     tags: ['新幹線通勤', 'テレワーク', '移住・転勤', '住みやすさ', '浜松暮らし'],
+    imageUrl: "https://images.unsplash.com/photo-1610777560825-589a02fde610?ixid=M3wxMTc4ODA3fDB8MXxzZWFyY2h8MjN8fGhhbWFtYXRzdXxlbnwwfHx8fDE3OTg1MzgwOTZ8MA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=70",
+    imageAlt: "浜松駅前のビル群",
+    unsplash: { photographer: "Thuy Duong Nguyen", profileUrl: "https://unsplash.com/@duonguyen", photoUrl: "https://unsplash.com/photos/cars-parked-on-parking-lot-near-high-rise-buildings-during-daytime-_AwO7c9QYV8" },
     sources: [
       { label: 'JR東海 新幹線定期券「FREX」', url: 'https://railway.jr-central.co.jp/tickets/shinkansen/frex/index.html' },
       { label: '駅探 浜松〜東京の定期代', url: 'https://ekitan.com/transit/pass/sf-4520/st-2590' },
@@ -690,6 +752,9 @@ export const articles: Article[] = [
     readingMinutes: 7,
     isPr: true,
     tags: ['ピラティス', 'ヨガ', '美容・健康', '浜松'],
+    imageUrl: "https://images.unsplash.com/photo-1783841193384-4269c68aa050?ixid=M3wxMTc4ODA3fDB8MXxzZWFyY2h8M3x8cGlsYXRlc3xlbnwwfDB8fHwxNzk4NTM4MTcxfDA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=70",
+    imageAlt: "マシンピラティスのスタジオのイメージ",
+    unsplash: { photographer: "Maverick Frame", profileUrl: "https://unsplash.com/@maverickframe", photoUrl: "https://unsplash.com/photos/modern-pilates-studio-with-reformer-machines-and-elegant-design-GQuXJnv4t60" },
     sources: [
       { label: 'Repilates イオン浜松西店', url: 'https://repilates.jp/studio/hamamatusc/' },
       { label: 'ホットヨガスタジオLAVA 浜松店', url: 'https://yoga-lava.com/shop/shizuoka/hamamatsu/' },
@@ -715,6 +780,9 @@ export const articles: Article[] = [
     readingMinutes: 6,
     isPr: true,
     tags: ['引越し', '移住・転勤', '不用品処分', '浜松暮らし'],
+    imageUrl: "https://images.unsplash.com/photo-1730154838368-c37b1fdebcf6?ixid=M3wxMTc4ODA3fDB8MXxzZWFyY2h8MXx8bW92aW5nJTIwYm94ZXN8ZW58MHwwfHx8MTc5ODUzODE3MXww&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=70",
+    imageAlt: "段ボール箱が並ぶ引越し前の部屋のイメージ",
+    unsplash: { photographer: "Dina Badamshina", profileUrl: "https://unsplash.com/@dinaamazing", photoUrl: "https://unsplash.com/photos/a-room-filled-with-lots-of-boxes-and-plants-j7vbBmTHmjY" },
     sources: [
       { label: 'トレファク引越 見積対応エリア', url: 'https://www.tfhikkoshi.com/area' },
       { label: 'トレファク引越 引越・買取について', url: 'https://www.tfhikkoshi.com/about' },
@@ -735,6 +803,9 @@ export const articles: Article[] = [
     readingMinutes: 8,
     isPr: true,
     tags: ['レンタカー', '観光・出張', '比較', '浜松駅', '乗り捨て', '新幹線'],
+    imageUrl: "https://images.unsplash.com/photo-1662577629898-484e7eb1d0d2?ixid=M3wxMTc4ODA3fDB8MXxzZWFyY2h8M3x8cmVudGFsJTIwY2FyJTIwa2V5c3xlbnwwfDB8fHwxNzk4NTM4MTcxfDA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=70",
+    imageAlt: "車の鍵を手に持つイメージ",
+    unsplash: { photographer: "Matthias Münning", profileUrl: "https://unsplash.com/@muenningmedia", photoUrl: "https://unsplash.com/photos/a-hand-holding-a-phone-k-yzTJvNUFs" },
     sources: [
       { label: 'エアトリレンタカー ご利用ガイド', url: 'https://rentacar.airtrip.jp/guide/flow' },
       { label: 'レンナビ', url: 'https://www.rental-car.jp/' },
@@ -762,6 +833,9 @@ export const articles: Article[] = [
     readingMinutes: 7,
     isPr: true,
     tags: ['カーリース', '維持費', '車社会', '浜松暮らし'],
+    imageUrl: "https://images.unsplash.com/photo-1557598628-bdd7d0767917?ixid=M3wxMTc4ODA3fDB8MXxzZWFyY2h8NXx8cmVudGFsJTIwY2FyJTIwa2V5c3xlbnwwfDB8fHwxNzk4NTM4MTcxfDA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=70",
+    imageAlt: "車の鍵を受け取るイメージ",
+    unsplash: { photographer: "Erik Mclean", profileUrl: "https://unsplash.com/@introspectivedsgn", photoUrl: "https://unsplash.com/photos/focus-photography-of-black-vehicle-key-dVEO6g0yej0" },
     sources: [
       { label: 'オリコで乗ーる', url: 'https://orico-de-noru.jp/' },
       { label: 'オリックスカーリース', url: 'https://www.carlease-online.jp/' },
@@ -808,6 +882,9 @@ export const articles: Article[] = [
     readingMinutes: 8,
     isPr: false,
     tags: ['移住・転勤', '住みやすさ', '中央区', '浜名区', '天竜区'],
+    imageUrl: "https://images.unsplash.com/photo-1572612487252-aa1978168bca?ixid=M3wxMTc4ODA3fDB8MXxzZWFyY2h8MTR8fGhhbWFtYXRzdXxlbnwwfHx8fDE3OTg1MzgwOTZ8MA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=70",
+    imageAlt: "夕方の浜松の住宅街",
+    unsplash: { photographer: "Thuy Duong Nguyen", profileUrl: "https://unsplash.com/@duonguyen", photoUrl: "https://unsplash.com/photos/a-view-of-a-city-from-the-top-of-a-hill-2Xl6_nqkmGI" },
     sources: [
       { label: '浜松市 行政区別人口（令和7年10月1日）', url: 'https://www.city.hamamatsu.shizuoka.jp/documents/172713/r07_gaiyou.pdf' },
       { label: 'アットホーム 浜松市中央区の家賃相場', url: 'https://www.athome.co.jp/chintai/souba/shizuoka/hamamatsu_chuo-city/' },
@@ -847,10 +924,11 @@ export const articles: Article[] = [
     reviewBy: [
       { date: '2027-04-01', what: '料金・営業時間など「2026年10月時点」の情報を、公式情報で確認し直す' },
     ],
-    imageUrl: '/images/articles/hamamatsu-castle.jpg',
-    imageAlt: '浜松城',
     readingMinutes: 7,
     isPr: false,
+    imageUrl: "https://images.unsplash.com/photo-1559210184-48359006cdb4?ixid=M3wxMTc4ODA3fDB8MXxzZWFyY2h8Mnx8amFwYW4lMjBsb2NhbCUyMHRyYWluJTIwY291bnRyeXNpZGV8ZW58MHwwfHx8MTc5ODUzODE3MHww&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=70",
+    imageAlt: "駅に停まる電車のイメージ",
+    unsplash: { photographer: "ecmadao .", profileUrl: "https://unsplash.com/@ecmadao", photoUrl: "https://unsplash.com/photos/red-train-Z30GKFxeTls" },
     sources: [
       { label: '浜松城公園 アクセス', url: 'https://www.entetsuassist-dms.com/hamamatsu-jyo/access/' },
       { label: '浜松市 茶室 松韻亭', url: 'https://www.city.hamamatsu.shizuoka.jp/bunka/culture_art/shointei/shointeichashitu.html' },
@@ -1012,6 +1090,9 @@ export const articles: Article[] = [
     ],
     readingMinutes: 7,
     isPr: true,
+    imageUrl: "https://images.unsplash.com/photo-1738681336104-608b4e7dc3b0?ixid=M3wxMTc4ODA3fDB8MXxzZWFyY2h8MXx8Z3lvemF8ZW58MHwwfHx8MTc5ODUzODE3MHww&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=70",
+    imageAlt: "焼き餃子のイメージ",
+    unsplash: { photographer: "Mikey Frost", profileUrl: "https://unsplash.com/@frostyfilmsandphoto", photoUrl: "https://unsplash.com/photos/a-black-plate-topped-with-dumplings-on-top-of-a-wooden-table-klTf2RN37Ts" },
     sources: [
       { label: '石松餃子 JR浜松駅店', url: 'https://1402.jp/shop/hamamatsu.html' },
       { label: 'うなぎ 八百徳', url: 'https://www.unagiyaotoku.com/info.php' },
