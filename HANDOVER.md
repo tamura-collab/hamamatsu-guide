@@ -17,7 +17,7 @@
 | 本番 | Vercel（`main` に push すると自動でデプロイ）。本番 URL は `https://myapp-media-site.vercel.app`（2026-10-23 時点で独自ドメインなし） |
 | 計測 | GA4 `G-DDP1G874JS`（送客クリックは `outbound_click` イベント）、Search Console（HTML ファイル方式）、IndexNow（本番ビルド時に自動送信） |
 | 完了の条件 | `npm run verify` の実行結果がエラー・警告・ヒントすべて0件であること → コミット → `main` に push |
-| コミット作成者 | **`tamura <tamura@omega-cp.com>` に固定**。GitHub アカウントに登録されていないアドレスだと Vercel がデプロイを拒否します（後述） |
+| コミット作成者 | **`tamura <311263411+tamura-collab@users.noreply.github.com>`（GitHub の非公開用アドレス）に固定**（2026-12-29〜）。GitHub アカウントに登録されていないアドレスだと Vercel がデプロイを拒否します（後述） |
 | 最終作業 | 2026-12-05：グルメマップに食べ歩きルート、引越し費用記事に時期別の料金傾向を追加（コミット `551d1fb`） |
 
 ---
@@ -139,11 +139,14 @@
 ### デプロイ（Vercel）
 - `main` に push すると自動でデプロイされます。Root Directory は空欄で、設定は `vercel.json` にあります（`cleanUrls: true`、`trailingSlash: false`、`/kurasu/*` から `/living/*` への 301 転送）。
 - Claude からは Vercel のダッシュボードを見られないため、反映の確認はユーザーにお願いします。
-- **コミット作成者を必ず `tamura <tamura@omega-cp.com>` にする**
+- **コミット作成者を必ず `tamura <311263411+tamura-collab@users.noreply.github.com>` にする**（GitHub の非公開用アドレス。2026-12-29 に切り替え）
   ```bash
   git config user.name "tamura"
-  git config user.email "tamura@omega-cp.com"
+  git config user.email "311263411+tamura-collab@users.noreply.github.com"
   ```
+  - **2026-12-29 に、ユーザーの希望で GitHub の非公開用アドレス `311263411+tamura-collab@users.noreply.github.com` に切り替えた**（GitHub の Settings → Emails で「Keep my email addresses private」をオン、「Block command line pushes that expose my email」はオフ）。このアドレスはメールを受信できないが、GitHub アカウントにひも付いているため Vercel のデプロイは通る。過去のコミットに残った個人アドレスは消えない（履歴の書き換えはしない）。
+  - 姉妹サイト（みんなの銚子ガイド）や、ユーザーの PC から push する場合も、同じ非公開用アドレスにそろえる。`tamura-collab/myapp` のコミットは `noreply@anthropic.com` で作られているため対応不要。
+  - 以下は切り替え前の経緯：
   - 2026-11-04 に、ユーザーが GitHub のメールアドレスを `tamura@omega-cp.com` に変更しました。旧アドレス `tamura@pinganjapan.com` は現時点では GitHub に残っていますが、**2026年12月以降は使えなくなる見込み**で、新アドレスに一本化する予定です。新しいコミットには新アドレスを使ってください。
   - 2026-11-04 までの過去のコミットは、旧アドレス `tamura@pinganjapan.com` で作成されています（10/11 以前の Claude 名義のコミットは myapp 時代のもの）。過去のコミットを書き換える必要はありません。
   - 旧アドレスを GitHub から削除した後にデプロイが拒否された場合は、まずコミット作成者のアドレスを確認してください。
