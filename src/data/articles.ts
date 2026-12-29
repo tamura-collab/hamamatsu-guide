@@ -127,6 +127,9 @@ export const articles: Article[] = [
     readingMinutes: 6,
     isPr: false,
     tags: ['ごみ分別', '浜松暮らし', '引越し', '生活情報', '移住'],
+    imageUrl: "https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?ixid=M3wxMTc4ODA3fDB8MXxzZWFyY2h8MXx8Z2FyYmFnZSUyMHNvcnRpbmd8ZW58MHwwfHx8MTc5ODU0MjQzOXww&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=70",
+    imageAlt: "色分けされたごみ箱のイメージ",
+    unsplash: { photographer: "Pawel Czerwinski", profileUrl: "https://unsplash.com/@pawel_czerwinski", photoUrl: "https://unsplash.com/photos/four-assorted-color-trash-bins-beside-gray-wall-RkIsyD_AVvc" },
     sources: [
       { label: '浜松市 ごみの分別方法について', url: 'https://www.city.hamamatsu.shizuoka.jp/ippai/gomi/dashikata/dashikata/dashikata.html' },
       { label: '浜松市 分別区分一覧', url: 'https://www.city.hamamatsu.shizuoka.jp/ippai/gomi/dashikata/dashikata/deteil.html' },
@@ -323,6 +326,9 @@ export const articles: Article[] = [
     readingMinutes: 8,
     isPr: false,
     tags: ['防災', '南海トラフ', '津波', 'ハザードマップ', '移住', '浜松暮らし'],
+    imageUrl: "https://images.unsplash.com/photo-1624638760852-8ede1666ab07?ixid=M3wxMTc4ODA3fDB8MXxzZWFyY2h8MXx8ZW1lcmdlbmN5JTIwa2l0fGVufDB8MHx8fDE3OTg1NDI0Mzl8MA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=70",
+    imageAlt: "救急用品を詰めた防災バッグのイメージ",
+    unsplash: { photographer: "Mat Napo", profileUrl: "https://unsplash.com/@matnapo", photoUrl: "https://unsplash.com/photos/open-red-medical-bag-with-supplies-MaKsx8JNbiI" },
     sources: [
       { label: '静岡新聞 南海トラフ巨大地震の新被害想定（浜松市の最大津波高17m）', url: 'https://www.at-s.com/snews/article/ats/1687537.html' },
       { label: '浜松市 津波避難計画（令和8年2月改訂版）', url: 'https://www.city.hamamatsu.shizuoka.jp/documents/41932/tsunami_hinannkeikaku_r8-2.pdf' },
@@ -484,6 +490,9 @@ export const articles: Article[] = [
     readingMinutes: 7,
     isPr: false,
     tags: ['テレワーク', 'コワーキング', '貸し会議室', '浜松駅', 'リモートワーク'],
+    imageUrl: "https://images.unsplash.com/photo-1527192491265-7e15c55b1ed2?ixid=M3wxMTc4ODA3fDB8MXxzZWFyY2h8Mnx8Y293b3JraW5nJTIwc3BhY2V8ZW58MHwwfHx8MTc5ODU0MjQzOXww&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=70",
+    imageAlt: "コワーキングスペースで作業する人のイメージ",
+    unsplash: { photographer: "Shridhar Gupta", profileUrl: "https://unsplash.com/@shridhar", photoUrl: "https://unsplash.com/photos/people-sitting-in-front-of-computer-monitors-dZxQn4VEv2M" },
     sources: [
       { label: 'インスタベース まなクル浜松', url: 'https://www.instabase.jp/space/7101525938' },
       { label: 'リージャス（拠点検索）', url: 'https://www.regus.com/ja/jp' },
@@ -507,6 +516,9 @@ export const articles: Article[] = [
     readingMinutes: 6,
     isPr: false,
     tags: ['カフェ', '喫茶店', '浜松駅周辺', 'ひと休み', '浜松観光'],
+    imageUrl: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?ixid=M3wxMTc4ODA3fDB8MXxzZWFyY2h8OHx8Y29mZmVlJTIwc2hvcHxlbnwwfDB8fHwxNzk4NTQyNDM5fDA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=70",
+    imageAlt: "落ち着いたカフェの店内のイメージ",
+    unsplash: { photographer: "daan evers", profileUrl: "https://unsplash.com/@daanelise", photoUrl: "https://unsplash.com/photos/interior-of-a-coffee-shop-tKN1WXrzQ3s" },
     sources: [
       { label: '食べログ スターバックスコーヒー 浜松メイワン エキマチウエスト店', url: 'https://tabelog.com/shizuoka/A2202/A220201/22030015/' },
       { label: 'はもに 浜松の喫茶店（喫茶と洋食 トリコ）', url: 'https://hamoni.jp/area/shizuoka/hamamatsu/list/coffee-shop' },
@@ -609,6 +621,9 @@ export const articles: Article[] = [
     readingMinutes: 7,
     isPr: false,
     tags: ['浜松暮らし', '食文化', 'BBQ', '移住', '子育て'],
+    imageUrl: "https://images.unsplash.com/photo-1534797258760-1bd2cc95a5bd?ixid=M3wxMTc4ODA3fDB8MXxzZWFyY2h8Mnx8YmFyYmVjdWUlMjBncmlsbHxlbnwwfDB8fHwxNzk4NTQyNDQwfDA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=70",
+    imageAlt: "グリルで焼くバーベキューのイメージ",
+    unsplash: { photographer: "Evan Wise", profileUrl: "https://unsplash.com/@evanthewise", photoUrl: "https://unsplash.com/photos/grilled-barbecues-on-black-and-gray-grill-D99y38Na5Xo" },
     sources: [
       { label: '浜松市 浜松の自然（日照時間）', url: 'https://www.city.hamamatsu.shizuoka.jp/koho2/intro/shizen01.html' },
       { label: 'はままつフードパーク 浜松の豚肉（とんきい）', url: 'https://www.city.hamamatsu.shizuoka.jp/foodpark/hamamatsu-foods/pork.html' },
@@ -680,6 +695,9 @@ export const articles: Article[] = [
     readingMinutes: 7,
     isPr: true,
     tags: ['子育て', '習い事', '英会話', '教育', '浜松暮らし'],
+    imageUrl: "https://images.unsplash.com/photo-1586694681327-cc2144178860?ixid=M3wxMTc4ODA3fDB8MXxzZWFyY2h8N3x8Y2hpbGRyZW4lMjBlbmdsaXNoJTIwY2xhc3N8ZW58MHwwfHx8MTc5ODU0MjQ0MHww&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=70",
+    imageAlt: "机に向かって勉強する子どものイメージ",
+    unsplash: { photographer: "Jason Sung", profileUrl: "https://unsplash.com/@jasonsung", photoUrl: "https://unsplash.com/photos/girl-in-orange-long-sleeve-shirt-writing-on-white-paper-Ciz4lHr8Jgw" },
     sources: [
       { label: 'NOVAバイリンガルKIDS 浜松校', url: 'https://www.nova.co.jp/junior/schools/toukai/hamamatsushi/hamamatsu.html' },
       { label: 'アミティー 浜松校', url: 'https://www.amity.co.jp/school/tokai/shizuoka/hamamatsu/' },
@@ -703,6 +721,9 @@ export const articles: Article[] = [
     readingMinutes: 7,
     isPr: false,
     tags: ['コラム', '暮らし', '杏林堂', 'ローカル文化', '浜松暮らし'],
+    imageUrl: "https://images.unsplash.com/photo-1738074526415-58dbbf7c7fc5?ixid=M3wxMTc4ODA3fDB8MXxzZWFyY2h8Mnx8amFwYW5lc2UlMjBzdXBlcm1hcmtldHxlbnwwfDB8fHwxNzk4NTQyNDQwfDA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=70",
+    imageAlt: "野菜が並ぶ青果売り場のイメージ",
+    unsplash: { photographer: "Bruna Santos", profileUrl: "https://unsplash.com/@brunafisantos", photoUrl: "https://unsplash.com/photos/a-market-filled-with-lots-of-fresh-produce-tWeYgghj95k" },
     sources: [
       { label: '杏林堂ドラッグストア 新初生店（ツルハグループ店舗情報）', url: 'https://shop.tsuruha-g.com/2151' },
       { label: '杏林堂ネットスーパー', url: 'https://www.kyorindo-netsuper.jp/' },
@@ -860,6 +881,9 @@ export const articles: Article[] = [
     readingMinutes: 9,
     isPr: false,
     tags: ['移住・転勤', '助成金', '子育て・教育', '住みやすさ', '浜松暮らし'],
+    imageUrl: "https://images.unsplash.com/photo-1656331949369-f900043b26d1?ixid=M3wxMTc4ODA3fDB8MXxzZWFyY2h8MjZ8fGhhbWFtYXRzdXxlbnwwfHx8fDE3OTg1MzgwOTZ8MA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=70",
+    imageAlt: "花の咲く空き地と住宅街のイメージ",
+    unsplash: { photographer: "Rui Hao Lim", profileUrl: "https://unsplash.com/@ruii_hao", photoUrl: "https://unsplash.com/photos/a-field-of-flowers-with-houses-in-the-background-aXP4zB5lphU" },
     sources: [
       { label: '浜松市 はじめようハマライフ助成事業費補助金（移住・就業支援金）', url: 'https://www.city.hamamatsu.shizuoka.jp/hamalife/oshirase/ijushienkin2.html' },
       { label: '浜松市 まちなか定住促進・子育て応援環境づくり補助金', url: 'https://www.city.hamamatsu.shizuoka.jp/jutaku/matinaka_kosodate.html' },
@@ -903,10 +927,11 @@ export const articles: Article[] = [
     reviewBy: [
       { date: '2027-04-01', what: '料金・営業時間など「2026年10月時点」の情報を、公式情報で確認し直す' },
     ],
-    imageUrl: '/images/articles/car-lifestyle.jpg',
-    imageAlt: '電車が走る街並みのイメージ',
     readingMinutes: 7,
     isPr: false,
+    imageUrl: "https://images.unsplash.com/photo-1794310123874-48c3c2c76d1c?ixid=M3wxMTc4ODA3fDB8MXxzZWFyY2h8N3x8amFwYW4lMjBjaXR5JTIwdHJhaW4lMjBzdHJlZXR8ZW58MHwwfHx8MTc5ODU0MjQ0MXww&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=70",
+    imageAlt: "街なかを走る電車のイメージ",
+    unsplash: { photographer: "Wenhao Ruan", profileUrl: "https://unsplash.com/@wenhao_ruan", photoUrl: "https://unsplash.com/photos/commuter-train-in-blurred-city-night-Tyf8qw__6iI" },
     sources: [
       { label: '浜松市 公共交通の案内', url: 'https://www.city.hamamatsu.shizuoka.jp/documents/39238/koukyoukoutsuukikan.pdf' },
       { label: '遠州鉄道を旅する（乗りものニュース）', url: 'https://trafficnews.jp/post/82556' },
